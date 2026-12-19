@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thor Touch — hero</title>
+<style>
+@font-face{font-family:"IBM Plex Sans";src:url("fonts/IBMPlexSans-Regular.ttf");font-weight:400}
+@font-face{font-family:"IBM Plex Sans";src:url("fonts/IBMPlexSans-Medium.ttf");font-weight:500}
+@font-face{font-family:"IBM Plex Sans";src:url("fonts/IBMPlexSans-SemiBold.ttf");font-weight:600}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/IBMPlexMono-Regular.ttf");font-weight:400}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/IBMPlexMono-Medium.ttf");font-weight:500}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/IBMPlexMono-SemiBold.ttf");font-weight:600}
+*{box-sizing:border-box}
+html,body{margin:0;width:1800px;height:1400px;overflow:hidden}
+body{background:#080a0c;color:#e3e4e7;font-family:"IBM Plex Sans",sans-serif}
+.hero{width:1800px;height:1400px;padding:58px 62px 48px;display:grid;grid-template-columns:490px 1fr;gap:50px;position:relative}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(700px 560px at 78% 42%,rgba(168,199,250,.075),transparent 68%)}
+.copy{position:relative;z-index:1;display:flex;flex-direction:column;min-width:0}
+.brand-row{display:flex;align-items:center;gap:16px}
+.logo-tile{display:block;width:70px;height:70px;border-radius:18px;object-fit:cover;background:#0f1014;border:1px solid #24282d}
+.wordmark{font-family:"IBM Plex Mono",monospace;font-size:18px;font-weight:600;letter-spacing:.09em;line-height:1.15}
+.brand-sub{margin-top:5px;color:#747c84;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.09em}
+h1{margin:96px 0 0;font-size:80px;line-height:.98;letter-spacing:-.04em;font-weight:600;color:#e3e4e7}
+h1 span{color:#a8c7fa}
+.lede{margin:28px 0 0;max-width:440px;color:#a3aab2;font-size:22px;line-height:1.42;letter-spacing:-.01em}
+.specs{display:flex;flex-direction:column;gap:0;margin-top:52px;border-top:1px solid #2b3036}
+.spec{display:flex;align-items:baseline;gap:16px;padding:15px 0;border-bottom:1px solid #1d2125}
+.spec b{min-width:136px;color:#a8c7fa;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:500;letter-spacing:.12em}
+.spec span{color:#a3aab2;font-size:15px}
+.badge{margin-top:auto;display:flex;align-items:center;gap:10px;color:#a3aab2;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.05em}
+.badge i{display:block;width:8px;height:8px;border-radius:50%;background:#7bda9a;box-shadow:0 0 0 4px rgba(123,218,154,.1)}
+.badge strong{color:#e3e4e7;font-weight:500}
+.stage{position:relative;z-index:1;min-width:0}
+.screen-label{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;color:#747c84;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;font-weight:500}
+.screen-label span:first-child{color:#a3aab2}
+.desktop-frame{width:1040px;height:585px;border:1px solid #2b3036;border-radius:16px;overflow:hidden;position:relative;background:#06253f;box-shadow:0 28px 70px rgba(0,0,0,.45)}
+.desktop{position:absolute;inset:0;overflow:hidden;color:#fff;font-family:"Segoe UI","IBM Plex Sans",sans-serif;background:radial-gradient(700px 440px at 63% 45%,rgba(108,189,255,.67),transparent 66%),radial-gradient(500px 380px at 24% 66%,rgba(0,47,139,.92),transparent 72%),linear-gradient(125deg,#031424 0%,#03458c 38%,#0a6cbd 56%,#04203e 100%)}
+.desktop:before{content:"";position:absolute;left:33%;top:24%;width:390px;height:300px;border-radius:44% 56% 62% 38% / 48% 46% 54% 52%;border:35px solid rgba(115,195,255,.31);transform:rotate(-21deg);filter:blur(2px);box-shadow:0 0 110px rgba(80,173,255,.42),inset 0 0 80px rgba(0,32,89,.5)}
+.desktop:after{content:"";position:absolute;left:48%;top:44%;width:290px;height:190px;border:28px solid rgba(7,57,126,.5);border-radius:50%;transform:rotate(-21deg);filter:blur(8px)}
+.rdp-bar{position:absolute;z-index:10;top:0;left:50%;transform:translateX(-50%);width:310px;height:27px;padding:0 10px;border-radius:0 0 4px 4px;background:#1d5b9b;color:#fff;display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.01em;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.rdp-bar b{font-weight:500;flex:1}
+.rdp-bar span{opacity:.85;font-size:12px}
+.desktop-icons{position:absolute;z-index:2;left:20px;top:31px;display:flex;flex-direction:column;gap:23px;width:68px;text-align:center;font-size:11px;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.dicon{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dicon i{display:flex;align-items:center;justify-content:center;width:34px;height:32px;border-radius:5px;background:rgba(225,241,255,.17);border:1px solid rgba(228,244,255,.24);font-style:normal;font-size:17px;line-height:1}
+.explorer{position:absolute;z-index:3;left:140px;top:83px;width:766px;height:392px;border-radius:8px;overflow:hidden;background:#f7f8fa;color:#1b1f23;box-shadow:0 22px 50px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.2)}
+.explorer-title{height:32px;background:#fff;display:flex;align-items:center;padding:0 12px;gap:8px;border-bottom:1px solid #e1e4e8;font-size:11px}
+.explorer-title .folder{width:16px;height:13px;border-radius:2px;background:#e7b62c;position:relative}
+.explorer-title .folder:before{content:"";position:absolute;left:1px;top:-3px;width:8px;height:4px;border-radius:2px 2px 0 0;background:#e7b62c}
+.explorer-title b{font-weight:400;flex:1}
+.window-btns{display:flex;gap:14px;font-size:13px;color:#38414b;line-height:1}
+.window-btns i{font-style:normal}
+.explorer-toolbar{height:34px;background:#fbfcfd;border-bottom:1px solid #e4e7eb;display:flex;align-items:center;padding:0 11px;gap:8px;color:#5b6570;font-size:12px}
+.explorer-toolbar .nav{font-size:16px;letter-spacing:8px;color:#4f5b68;margin-right:2px}
+.explorer-toolbar .crumb{flex:1;height:24px;border:1px solid #d8dce1;border-radius:3px;background:#fff;display:flex;align-items:center;padding:0 10px;color:#39414a;font-size:11px}
+.explorer-body{display:flex;height:calc(100% - 66px)}
+.explorer-side{width:163px;flex:0 0 163px;border-right:1px solid #e1e4e8;background:#fafbfc;padding:12px 10px}
+.explorer-side p{margin:4px 8px 10px;color:#8a949e;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.explorer-side div{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:4px;font-size:12px}
+.explorer-side div.on{background:#e7f0fb;color:#1d507b;font-weight:600}
+.explorer-side em{font-style:normal;width:14px;text-align:center;color:#4e83b0}
+.explorer-main{flex:1;padding:22px 28px}
+.explorer-main h2{margin:0 0 4px;font-size:23px;letter-spacing:-.02em;font-weight:600;color:#1c252d}
+.explorer-main .sub{margin:0 0 18px;color:#76818b;font-size:11px}
+.file{display:flex;align-items:center;gap:12px;padding:9px 7px;border-top:1px solid #e8ebee;font-size:12px}
+.file .ficon{width:26px;height:23px;border-radius:4px;background:#e6b632;position:relative;flex:0 0 auto}
+.file .ficon:before{content:"";position:absolute;top:-3px;left:2px;width:11px;height:5px;border-radius:2px 2px 0 0;background:#e6b632}
+.file .fname{flex:1;color:#1d2831;font-weight:500}
+.file .fdate{width:130px;color:#7e8a95;font-size:11px}
+.file .ftype{width:92px;color:#7e8a95;font-size:11px}
+.taskbar{position:absolute;z-index:9;left:0;right:0;bottom:0;height:39px;background:rgba(4,16,30,.93);display:flex;align-items:center;padding:0 14px;gap:8px;font-size:11px;border-top:1px solid rgba(182,219,255,.14)}
+.start{width:22px;height:22px;display:grid;grid-template-columns:1fr 1fr;gap:2px;transform:rotate(0deg);margin-right:5px}
+.start i{display:block;background:#e8f2ff}
+.searchbox{width:240px;height:26px;border-radius:3px;background:#fff;color:#5f6d7a;display:flex;align-items:center;padding:0 10px;font-size:11px}
+.task-apps{display:flex;align-items:center;gap:5px;margin-left:4px}
+.task-apps i{display:flex;align-items:center;justify-content:center;width:29px;height:27px;border-radius:4px;font-style:normal;font-size:14px;background:rgba(222,242,255,.12);color:#e4f1ff}
+.task-apps i.active{background:rgba(110,180,255,.28);box-shadow:inset 0 -2px #8bc3ff}
+.taskbar .grow{flex:1}
+.tray{display:flex;align-items:center;gap:12px;font-size:12px;color:#e3f1ff}
+.clock{text-align:right;line-height:1.2;font-size:10px;padding-left:5px}
+.clock strong{display:block;font-weight:400;font-size:11px}
+.deck-wrap{display:flex;justify-content:center;margin-top:24px}
+.deck-frame{width:672px;height:585px;justify-content:center;border:1px solid #2b3036;border-radius:16px;overflow:hidden;background:#101214;box-shadow:0 28px 70px rgba(0,0,0,.45)}
+.deck-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.note{position:absolute;right:64px;bottom:14px;color:#4e5861;font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="hero">
+  <section class="copy">
+    <div class="brand-row">
+      <img class="logo-tile" src="screens/tt-app-icon.png" alt="">
+      <div><div class="wordmark">THOR TOUCH</div><div class="brand-sub">RDP FOR AYN THOR</div></div>
+    </div>
+    <h1>Your PC.<br><span>Within reach.</span></h1>
+    <p class="lede">The full Windows desktop stays on the big top screen. The whole lower screen becomes a touch keyboard and trackpad built for the job.</p>
+    <div class="specs">
+      <div class="spec"><b>TOP SCREEN</b><span>1920 × 1080 · your Windows desktop</span></div>
+      <div class="spec"><b>BOTTOM SCREEN</b><span>1240 × 1080 · trackpad, keyboard, zoom</span></div>
+      <div class="spec"><b>CONNECTION</b><span>Direct RDP · FreeRDP · local network</span></div>
+    </div>
+    <div class="badge"><i></i><span><strong>v0.2.0</strong> · signed release · GPL-3.0</span></div>
+  </section>
+  <section class="stage">
+    <div class="screen-label"><span>TOP SCREEN · 1920 × 1080</span><span>YOUR WINDOWS DESKTOP</span></div>
+    <div class="desktop-frame">
+      <div class="desktop">
+        <div class="rdp-bar"><b>Remote Desktop</b><span>−</span><span>□</span><span>×</span></div>
+        <div class="desktop-icons">
+          <div class="dicon"><i>▣</i><span>This PC</span></div>
+          <div class="dicon"><i>♻</i><span>Recycle Bin</span></div>
+          <div class="dicon"><i>▤</i><span>Projects</span></div>
+        </div>
+        <div class="explorer">
+          <div class="explorer-title"><span class="folder"></span><b>Projects</b><div class="window-btns"><i>—</i><i>□</i><i>×</i></div></div>
+          <div class="explorer-toolbar"><span class="nav">‹ › ↑</span><div class="crumb">This PC › Documents › Projects</div></div>
+          <div class="explorer-body">
+            <aside class="explorer-side">
+              <p>Quick access</p>
+              <div class="on"><em>★</em>Quick access</div>
+              <div><em>▭</em>Desktop</div>
+              <div><em>↓</em>Downloads</div>
+              <div><em>▤</em>Documents</div>
+              <div><em>▣</em>Pictures</div>
+              <p style="margin-top:24px">This PC</p>
+              <div><em>▣</em>Local Disk (C:)</div>
+            </aside>
+            <main class="explorer-main">
+              <h2>Projects</h2>
+              <p class="sub">4 items</p>
+              <div class="file"><span class="ficon"></span><span class="fname">Designs</span><span class="fdate">19/12/2026 18:42</span><span class="ftype">File folder</span></div>
+              <div class="file"><span class="ficon"></span><span class="fname">Notes</span><span class="fdate">19/12/2026 17:03</span><span class="ftype">File folder</span></div>
+              <div class="file"><span class="ficon"></span><span class="fname">Quarterly plan.docx</span><span class="fdate">18/12/2026 09:15</span><span class="ftype">Word document</span></div>
+              <div class="file"><span class="ficon"></span><span class="fname">Budget.xlsx</span><span class="fdate">16/12/2026 14:27</span><span class="ftype">Excel worksheet</span></div>
+            </main>
+          </div>
+        </div>
+        <div class="taskbar">
+          <div class="start"><i></i><i></i><i></i><i></i></div>
+          <div class="searchbox">Type here to search</div>
+          <div class="task-apps"><i class="active">▤</i><i>◌</i><i>✉</i><i>◈</i></div>
+          <div class="grow"></div>
+          <div class="tray"><span>⌃</span><span>⌁</span><span>▮</span><div class="clock"><strong>21:08</strong>19/12/2026</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-wrap">
+      <div>
+        <div class="screen-label"><span>TOUCH DECK · 1240 × 1080</span><span>KEYBOARD · TRACKPAD · ZOOM</span></div>
+        <div class="deck-frame"><img src="screens/theme-night-keyboard.png" alt="Thor Touch night theme keyboard and zoom controls"></div>
+      </div>
+    </div>
+    <div class="note">UI preview · Windows desktop is illustrative</div>
+  </section>
+</div>
+</body>
+</html>

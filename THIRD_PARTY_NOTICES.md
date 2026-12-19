@@ -46,7 +46,7 @@ repository. The downloaded version-17 archive also includes the Android FreeRDP
 Java wrapper source. `thor-prepare.ps1` verifies the archive, then applies the
 published Java patches and manifest adjustment. The archive and upstream source
 links above identify the supplied dependencies; original native source-build
-recipes and patches remain in `remoteClientLib/jni/libs/`.
+recipes and patches remain in `engine/jni/libs/`.
 
 These original recipes are not verified to recreate the supplied native binaries
 byte for byte. In particular, the supplied FreeRDP binary reports OpenH264 enabled

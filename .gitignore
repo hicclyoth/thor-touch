@@ -5,46 +5,46 @@ gen
 dist
 *~
 freeRDPCore
-remoteClientLib/java/
-remoteClientLib/jni/java
-remoteClientLib/jni/libs/recipes/
-remoteClientLib/jni/libs/deps/
-remoteClientLib/jni/libs/cerbero/
-remoteClientLib/jni/libs/tar/
-remoteClientLib/jni/libs/CERBERO_BUILT_*
-remoteClientLib/jni/libs/FREERDP_BUILT
-remoteClientLib/jni/libs/android-ndk*
-remoteClientLib/jni/libs/cmake-*
-remoteClientLib/jni/libs/setuptools
-remoteClientLib/libs
-remoteClientLib/gst-build-*/
-remoteClientLib/jni/gst-build-*/
-remoteClientLib/debug/
-remoteClientLib/release/
-remoteClientLib/.cxx/
-remoteClientLib/src/main/jniLibs/
+engine/java/
+engine/jni/java
+engine/jni/libs/recipes/
+engine/jni/libs/deps/
+engine/jni/libs/cerbero/
+engine/jni/libs/tar/
+engine/jni/libs/CERBERO_BUILT_*
+engine/jni/libs/FREERDP_BUILT
+engine/jni/libs/android-ndk*
+engine/jni/libs/cmake-*
+engine/jni/libs/setuptools
+engine/libs
+engine/gst-build-*/
+engine/jni/gst-build-*/
+engine/debug/
+engine/release/
+engine/.cxx/
+engine/src/main/jniLibs/
 */libs/sqlcipher-javadoc.jar
 */libs/sqlcipher.jar
 */libs/*/libgstreamer_android.so
 */libs/*/libspice.so
 */libs/*/libsqlcipher.so
 */libs/bc*
-remoteClientLib/src/main/assets/fontconfig/
-remoteClientLib/src/main/assets/ssl/
-remoteClientLib/jni/src/main/assets/fontconfig/
-remoteClientLib/jni/src/main/assets/ssl/
-bVNC/debug/
-bVNC/gst-build-armeabi-v7a/
-bVNC/gst-build-x86/
-bVNC/gst-build-arm64-v8a/
-bVNC/gst-build-x86_64/
+engine/src/main/assets/fontconfig/
+engine/src/main/assets/ssl/
+engine/jni/src/main/assets/fontconfig/
+engine/jni/src/main/assets/ssl/
+client/debug/
+client/gst-build-armeabi-v7a/
+client/gst-build-x86/
+client/gst-build-arm64-v8a/
+client/gst-build-x86_64/
 java/org/freedesktop/gstreamer/androidmedia/
-bVNC/libs/sqlcipher-javadoc.jar
-bVNC/libs/sqlcipher.jar
-bVNC/release/
-bVNC/src/main/assets/
-bVNC/src2/main/assets/fontconfig/
-bVNC/src2/main/assets/ssl/
+client/libs/sqlcipher-javadoc.jar
+client/libs/sqlcipher.jar
+client/release/
+client/src/main/assets/
+client/src2/main/assets/fontconfig/
+client/src2/main/assets/ssl/
 CustomVnc-app/src/main/AndroidManifest.xml.bakautocustom
 CustomVnc-app/src/main/res
 ### AndroidStudio ###
@@ -227,7 +227,7 @@ venv
 .toolchain/
 
 # Downloaded native/dependency binaries produced by thor-prepare.ps1.
-/bVNC/libs/
+/client/libs/
 *.aar
 *.so
 
@@ -244,5 +244,5 @@ signing.properties
 secrets.properties
 
 # These are source build recipes, not local build output.
-!remoteClientLib/jni/libs/build-deps.sh
-!remoteClientLib/jni/libs/build-deps.conf
+!engine/jni/libs/build-deps.sh
+!engine/jni/libs/build-deps.conf

@@ -1,6 +1,6 @@
 # Thor Touch — design notes
 
-This folder holds the design study for Thor Touch. It is **not the Android app yet**. The HTML files are self-contained previews with working state switches so the layout can be reviewed before implementation.
+This folder holds the visual design reference for Thor Touch. The Android app now implements these screens; the HTML files remain self-contained, interactive previews (and may differ slightly from the Kotlin/Java implementation). Start with the rendered [hero](screens/hero.png).
 
 **Live previews:** [hicclyoth.github.io/thor-touch](https://hicclyoth.github.io/thor-touch/)
 
@@ -65,8 +65,8 @@ Night is the restored dark direction. The layout is identical across themes; onl
   - **Keys** page: Esc, Tab, Home, End, Del, arrows, Win, PgUp/PgDn, Ctrl+Alt+Del. Every key here is a normal press; **Win sends a single press/release** (it can open Start on its own) rather than latching.
   - Strip above every keyboard page: **Esc, Tab, Ctrl, Alt, Keys**. Ctrl and Alt latch for the next key and highlight; Esc and Tab are normal presses. Shift is the familiar up-arrow key on row three.
 - **Controls position:** `Auto` (keyboard = top, trackpad = right), `Right`, or `Top`; chosen in Settings.
-- **Zoom group:** clear `Zoom` label, `−`, percentage, `+`, and `Fit`. Between 100% and max zoom, the top-screen view is planned to pan to keep the pointer visible; Fit returns to 100%.
-- **Settings:** controls position, pointer speed, haptic tick, scroll direction, release stuck keys & mouse buttons, end session. Top app bar has a real back arrow.
+- **Zoom group:** clear `Zoom` label, `−`, percentage, `+`, and `Fit`. It adjusts the remote-view scale from Fit up to 400%, and the top-screen view pans to keep the pointer visible. Fit returns to the whole desktop.
+- **Settings:** controls position, pointer speed, haptic tick, scroll direction, theme, release stuck keys & mouse buttons, end session. Top app bar has a real back arrow.
 - **No gamepad UI.**
 
 ## Home screen — before connecting

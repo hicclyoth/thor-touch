@@ -18,6 +18,6 @@ if ($AndroidNdk) {
     $env:THOR_ANDROID_NDK = (Resolve-Path -LiteralPath $AndroidNdk).Path
 }
 [IO.File]::WriteAllText((Join-Path $PSScriptRoot 'local.properties'), "sdk.dir=$($env:ANDROID_HOME.Replace('\','/'))`n", [Text.UTF8Encoding]::new($false))
-& (Join-Path $PSScriptRoot 'gradlew.bat') ":freeaRDP-app:assemble$Configuration" --no-daemon --console=plain --max-workers=4
-if ($LASTEXITCODE -ne 0) { throw "Thor RDP $Configuration build failed." }
-Write-Host "APK output: $PSScriptRoot/freeaRDP-app/build/outputs/apk/$($Configuration.ToLowerInvariant())"
+& (Join-Path $PSScriptRoot 'gradlew.bat') ":app:assemble$Configuration" --no-daemon --console=plain --max-workers=4
+if ($LASTEXITCODE -ne 0) { throw "Thor Touch $Configuration build failed." }
+Write-Host "APK output: $PSScriptRoot/app/build/outputs/apk/$($Configuration.ToLowerInvariant())"
