@@ -4,6 +4,8 @@ A touch-first RDP client for the **AYN Thor**: the Windows desktop on the top sc
 
 > **Status:** early design — the Thor RDP baseline is imported and the two-screen design is ready for review. The new interface is not implemented yet and there is no APK yet.
 
+**Live previews:** [hicclyoth.github.io/thor-touch](https://hicclyoth.github.io/thor-touch/) · **Repo:** [hicclyoth/thor-touch](https://github.com/hicclyoth/thor-touch)
+
 ## Design previews
 
 - **Home screen + local RDP discovery:** [design/home-discovery.html](design/home-discovery.html)

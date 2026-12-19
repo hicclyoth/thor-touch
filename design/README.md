@@ -2,6 +2,8 @@
 
 This folder holds the design study for Thor Touch. It is **not the Android app yet**. The HTML files are self-contained previews with working state switches so the layout can be reviewed before implementation.
 
+**Live previews:** [hicclyoth.github.io/thor-touch](https://hicclyoth.github.io/thor-touch/)
+
 ## Open the previews
 
 - **Home + local RDP discovery:** [`home-discovery.html`](home-discovery.html)
