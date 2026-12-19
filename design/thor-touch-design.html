@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thor Touch — bottom-screen preview</title>
+<style>
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+:root {
+  --bg: #101214;
+  --surface: #15181b;
+  --surface-2: #1d2125;
+  --surface-3: #272b30;
+  --key: #2a2e33;
+  --key-fn: #1d2125;
+  --line: #2b3036;
+  --line-soft: rgba(163, 170, 178, .2);
+  --line-faint: rgba(163, 170, 178, .12);
+  --key-border: rgba(180, 207, 224, .11);
+  --key-hover: #34383d;
+  --key-active: #454a50;
+  --key-fn-hover: #282c31;
+  --key-fn-active: #33383d;
+  --enter-hover: #b9d1fc;
+  --enter-active: #91b9f4;
+  --switch-off: #3b4147;
+  --switch-thumb: #c4cbd3;
+  --hint-bar: #57616a;
+  --primary-container-hover: #27445f;
+  --error-hover: #4b2422;
+  --text: #e3e4e7;
+  --text-2: #a3aab2;
+  --text-3: #747c84;
+  --primary: #a8c7fa;
+  --on-primary: #0b2e4e;
+  --primary-container: #1c334a;
+  --on-primary-container: #d4e4ff;
+  --error: #ffb4ab;
+  --error-container: #3c1e1c;
+  --ok: #7bda9a;
+}
+html[data-theme="ember"] {
+  --bg: #171914;
+  --surface: #20231c;
+  --surface-2: #2c3026;
+  --surface-3: #3c4134;
+  --key: #30342b;
+  --key-fn: #24271f;
+  --line: #5b5d4e;
+  --line-soft: rgba(237, 229, 212, .22);
+  --line-faint: rgba(237, 229, 212, .13);
+  --key-border: rgba(237, 229, 212, .15);
+  --key-hover: #3b4035;
+  --key-active: #4a5042;
+  --key-fn-hover: #30352a;
+  --key-fn-active: #3a4033;
+  --enter-hover: #f37d4a;
+  --enter-active: #d55b25;
+  --switch-off: #5c5e50;
+  --switch-thumb: #efe7d5;
+  --hint-bar: #777565;
+  --primary-container-hover: #f7ecd6;
+  --error-hover: #573029;
+  --text: #ede5d4;
+  --text-2: #b6ae9c;
+  --text-3: #8e8778;
+  --primary: #f06a33;
+  --on-primary: #1c130b;
+  --primary-container: #ede4d2;
+  --on-primary-container: #1a1c17;
+  --error: #ffb4a8;
+  --error-container: #422620;
+  --ok: #82c896;
+}
+html[data-theme="paper"] {
+  --bg: #efe8d8;
+  --surface: #e4dccb;
+  --surface-2: #d8cfbc;
+  --surface-3: #c9bfa8;
+  --key: #f4eedf;
+  --key-fn: #dbd2bf;
+  --line: #25261f;
+  --line-soft: rgba(28, 29, 24, .26);
+  --line-faint: rgba(28, 29, 24, .13);
+  --key-border: rgba(28, 29, 24, .2);
+  --key-hover: #fff9ed;
+  --key-active: #e7d9bc;
+  --key-fn-hover: #e9dfca;
+  --key-fn-active: #cec4ad;
+  --enter-hover: #f36d3b;
+  --enter-active: #d94b19;
+  --switch-off: #b8af9d;
+  --switch-thumb: #f8f2e5;
+  --hint-bar: #a59c87;
+  --primary-container-hover: #34362e;
+  --error-hover: #4b2422;
+  --text: #1b1c18;
+  --text-2: #575a4f;
+  --text-3: #78796c;
+  --primary: #ee5b25;
+  --on-primary: #1c130b;
+  --primary-container: #1d221d;
+  --on-primary-container: #f4eedf;
+  --error: #a83322;
+  --error-container: #f1d7cd;
+  --ok: #4f8d64;
+}
+html[data-theme="mist"] {
+  --bg: #e9eff0;
+  --surface: #dfe7e9;
+  --surface-2: #d3dee1;
+  --surface-3: #c3d1d5;
+  --key: #f5fafb;
+  --key-fn: #d6e0e3;
+  --line: #1e2c32;
+  --line-soft: rgba(30, 44, 50, .24);
+  --line-faint: rgba(30, 44, 50, .12);
+  --key-border: rgba(30, 44, 50, .18);
+  --key-hover: #ffffff;
+  --key-active: #d8e4e7;
+  --key-fn-hover: #eaf2f4;
+  --key-fn-active: #c6d5d9;
+  --enter-hover: #2c73a2;
+  --enter-active: #164e72;
+  --switch-off: #aab7bc;
+  --switch-thumb: #f6fbfc;
+  --hint-bar: #94a3a8;
+  --primary-container-hover: #2b3b42;
+  --error-hover: #56312b;
+  --text: #1b282e;
+  --text-2: #51646c;
+  --text-3: #75868c;
+  --primary: #205f8a;
+  --on-primary: #f4fbff;
+  --primary-container: #1e2b31;
+  --on-primary-container: #eef6f9;
+  --error: #a13a2a;
+  --error-container: #f1d9d3;
+  --ok: #377a63;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: "IBM Plex Sans", "Segoe UI", sans-serif; font-size: 14px; }
+button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+a { color: var(--text); }
+svg { display: block; }
+
+.preview-header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 18px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.preview-name { font-weight: 600; font-size: 15px; color: var(--text); }
+.preview-sub { color: var(--text-2); font-size: 12px; }
+.preview-link { margin-left: auto; font-size: 12px; text-decoration: none; }
+.preview-options { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.preview-options label { display: flex; align-items: center; gap: 5px; color: var(--text-2); font-size: 11px; }
+.preview-options select { border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 12px; }
+.preview-stage { display: flex; justify-content: center; align-items: flex-start; padding: 16px 20px 10px; }
+.device { position: relative; flex: 0 0 auto; overflow: hidden; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--bg); box-shadow: 5px 5px 0 var(--line-faint); }
+.screen { position: absolute; left: 0; top: 0; width: 472.38px; height: 411.43px; display: flex; flex-direction: row; overflow: hidden; transform-origin: top left; background: var(--bg); color: var(--text); font-family: "IBM Plex Sans", Roboto, sans-serif; }
+.preview-footer { padding: 0 20px 14px; color: var(--text-2); font-size: 11px; text-align: center; }
+body.shot { width: 1240px; height: 1080px; overflow: hidden; background: var(--bg); }
+body.shot .preview-header, body.shot .preview-footer { display: none; }
+body.shot .preview-stage { display: block; padding: 0; margin: 0; }
+body.shot .device { width: 1240px !important; height: 1080px !important; border-radius: 0; box-shadow: none; }
+body.shot .screen { transform: scale(2.625) !important; }
+
+/* screen layout */
+.screen.placement-top { flex-direction: column; }
+.content { order: 1; flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; overflow: hidden; background: var(--bg); }
+.controls { order: 2; flex: 0 0 78.7px; display: flex; flex-direction: column; align-items: stretch; gap: 5px; padding: 5px 4px 6px; background: var(--surface); border-left: 1px solid var(--line); }
+.placement-top .controls { order: 0; flex: 0 0 52px; flex-direction: row; align-items: center; gap: 4px; padding: 4px 8px; border-left: 0; border-bottom: 1px solid var(--line); }
+.controls .spacer { flex: 1 1 auto; }
+
+.mode-btn { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 100%; height: 56px; padding: 2px 0; flex-direction: column; gap: 2px; border: 0; border-radius: 16px; background: transparent; color: var(--text); font-size: 12px; font-weight: 500; line-height: 1; cursor: pointer; }
+.mode-btn:hover { background: var(--surface-2); }
+.placement-top .mode-btn { width: auto; height: 40px; padding: 0 12px; flex-direction: row; gap: 6px; border-radius: 20px; background: var(--primary-container); color: var(--on-primary-container); font-size: 13px; }
+.placement-top .mode-btn:hover { background: var(--primary-container-hover); }
+.mode-icon { display: flex; width: 24px; height: 24px; align-items: center; justify-content: center; }
+.placement-top .mode-icon { width: 20px; height: 20px; }
+.mode-icon svg { width: 100%; height: 100%; }
+
+.zoom { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.group-label { padding: 0 4px 2px; color: var(--text-2); font-family: "IBM Plex Mono", monospace; font-size: 9.5px; font-weight: 500; letter-spacing: .06em; line-height: 1.2; text-transform: uppercase; }
+.zoom-controls { display: flex; flex-direction: column; align-items: stretch; gap: 3px; }
+.zoom-btn { display: flex; align-items: center; justify-content: center; height: 40px; padding: 0; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 21px; font-weight: 400; line-height: 1; cursor: pointer; }
+.zoom-btn:hover { background: var(--surface-3); }
+.zoom-btn.fit { font-size: 13px; font-weight: 500; }
+.zoom-value { display: flex; align-items: center; justify-content: center; height: 26px; color: var(--text); font-size: 13px; font-variant-numeric: tabular-nums; }
+.placement-top .zoom { flex-direction: row; align-items: center; gap: 4px; }
+.placement-top .group-label { padding: 0 3px 0 0; font-size: 11px; white-space: nowrap; }
+.placement-top .zoom-controls { flex-direction: row; align-items: center; gap: 2px; }
+.placement-top .zoom-btn { height: 40px; min-width: 32px; padding: 0 8px; border-radius: 20px; background: transparent; }
+.placement-top .zoom-btn:hover { background: var(--surface-2); }
+.placement-top .zoom-btn.fit { padding: 0 10px; }
+.placement-top .zoom-value { height: 40px; min-width: 42px; }
+
+.settings-btn { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 100%; height: 56px; padding: 2px 0; flex-direction: column; gap: 2px; border: 0; border-radius: 16px; background: transparent; color: var(--text); font-size: 12px; font-weight: 500; line-height: 1; cursor: pointer; }
+.settings-btn:hover { background: var(--surface-2); }
+.settings-btn svg { width: 24px; height: 24px; }
+.placement-top .settings-btn { width: auto; height: 40px; margin-left: auto; padding: 0 10px; flex-direction: row; gap: 6px; border-radius: 20px; font-size: 13px; }
+.placement-top .settings-btn svg { width: 20px; height: 20px; }
+
+/* trackpad */
+.trackpad { flex: 1 1 auto; min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 48px; grid-template-rows: minmax(0, 1fr) 48px; background: var(--bg); }
+.pad-main { grid-column: 1; grid-row: 1; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--bg); }
+.pad-center { max-width: 300px; padding: 8px; text-align: center; }
+.pad-title { font-size: 24px; font-weight: 500; line-height: 1.2; color: var(--text); }
+.pad-sub { margin-top: 6px; color: var(--text-2); font-size: 15px; line-height: 1.4; }
+.pad-tips { margin-top: 14px; color: var(--text-3); font-size: 13px; line-height: 1.45; }
+.pad-vscroll { grid-column: 2; grid-row: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 0; border-left: 1px solid var(--line); background: var(--surface); color: var(--text-2); }
+.pad-hscroll { grid-column: 1 / -1; grid-row: 2; position: relative; display: flex; align-items: center; justify-content: center; gap: 14px; border-top: 1px solid var(--line); background: var(--surface); color: var(--text-2); }
+.rail-label { color: var(--text-2); font-family: "IBM Plex Mono", monospace; font-size: 9px; font-weight: 500; letter-spacing: .06em; line-height: 1; text-transform: uppercase; }
+.pad-vscroll .rail-label { writing-mode: vertical-rl; transform: rotate(180deg); }
+.rail-arrow { display: flex; align-items: center; justify-content: center; width: 18px; height: 18px; }
+.rail-arrow svg { width: 100%; height: 100%; }
+.hints-off .pad-center { display: none; }
+.hints-off .rail-label, .hints-off .rail-arrow { display: none; }
+.hints-off .pad-vscroll, .hints-off .pad-hscroll { background: var(--bg); border-color: var(--line-faint); }
+.hints-off .pad-vscroll::after { content: ""; position: absolute; left: calc(50% - 1px); top: calc(50% - 24px); width: 2px; height: 48px; border-radius: 2px; background: var(--hint-bar); }
+.hints-off .pad-hscroll::after { content: ""; position: absolute; left: calc(50% - 24px); top: calc(50% - 1px); width: 48px; height: 2px; border-radius: 2px; background: var(--hint-bar); }
+
+/* keyboard */
+.kb-wrap { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 5px; padding: 5px 5px 6px; background: var(--bg); }
+.pc-strip { display: flex; flex: 0 0 42px; align-items: center; gap: 4px; min-width: 0; }
+.chip { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; height: 40px; padding: 0 11px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 13px; font-weight: 500; line-height: 1; cursor: pointer; }
+.chip:hover { background: var(--surface-3); }
+.chip.mod.active { background: var(--primary); color: var(--on-primary); }
+.chip.keys-link { margin-left: auto; gap: 5px; padding: 0 10px; background: transparent; color: var(--primary); }
+.chip.keys-link:hover { background: var(--surface-2); }
+.chip.keys-link svg { width: 18px; height: 18px; }
+.keyboard { display: flex; flex: 1 1 auto; flex-direction: column; gap: 5px; min-height: 0; }
+.krow { display: flex; flex: 1 1 0; gap: 5px; min-height: 0; }
+.key { display: flex; align-items: center; justify-content: center; flex: 1 1 0; min-width: 0; min-height: 0; padding: 0; border: 1px solid var(--key-border); border-radius: 9px; background: var(--key); color: var(--text); font-size: 22px; font-weight: 400; line-height: 1; cursor: pointer; user-select: none; }
+.key:hover { background: var(--key-hover); }
+.key:active { background: var(--key-active); }
+.key.fn { background: var(--key-fn); color: var(--text-2); font-size: 15px; font-weight: 500; }
+.key.fn:hover { background: var(--key-fn-hover); }
+.key.fn:active { background: var(--key-fn-active); }
+.key.mod.active { background: var(--primary); color: var(--on-primary); }
+.key.enter { background: var(--primary); color: var(--on-primary); font-size: 16px; font-weight: 600; }
+.key.enter:hover { background: var(--enter-hover); }
+.key.enter:active { background: var(--enter-active); }
+.key.space { color: var(--text-3); font-size: 11px; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; }
+.key.arrow { font-size: 22px; }
+.key.cad { font-size: 15px; }
+.key svg { width: 23px; height: 23px; }
+
+/* settings */
+.settings { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: auto; background: var(--bg); }
+.settings-bar { display: flex; align-items: center; flex: 0 0 auto; gap: 4px; min-height: 52px; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+.settings-bar h1 { margin: 0; flex: 1 1 auto; font-size: 20px; font-weight: 500; line-height: 1.2; }
+.icon-btn { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: 0 0 auto; border: 0; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
+.icon-btn:hover { background: var(--surface-2); }
+.icon-btn svg { width: 24px; height: 24px; }
+.settings-status { display: flex; align-items: center; gap: 5px; margin-right: 4px; color: var(--text-2); font-size: 12px; }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.settings-body { display: grid; grid-template-columns: 1.05fr .95fr; gap: 8px; padding: 8px 10px 10px; align-content: start; }
+.settings-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.set-card { display: flex; flex-direction: column; gap: 7px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 16px; background: var(--surface); }
+.set-label { color: var(--text-2); font-family: "IBM Plex Mono", monospace; font-size: 9.5px; font-weight: 500; letter-spacing: .06em; line-height: 1.2; text-transform: uppercase; }
+.set-title { color: var(--text); font-size: 15px; font-weight: 500; line-height: 1.2; }
+.set-caption { margin-top: 2px; color: var(--text-2); font-size: 12px; line-height: 1.3; }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; }
+.segmented { display: flex; height: 36px; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.segmented button { flex: 1; min-width: 0; padding: 0 5px; border: 0; border-right: 1px solid var(--line); background: transparent; color: var(--text-2); font-size: 12px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+.segmented button:last-child { border-right: 0; }
+.segmented button.active { background: var(--primary-container); color: var(--on-primary-container); }
+.stepper { display: flex; align-items: center; flex: 0 0 auto; height: 36px; border-radius: 18px; background: var(--surface-2); overflow: hidden; }
+.stepper button { width: 32px; height: 36px; border: 0; background: transparent; color: var(--text); font-size: 19px; line-height: 1; cursor: pointer; }
+.stepper button:hover { background: var(--surface-3); }
+.stepper output { min-width: 36px; text-align: center; color: var(--text); font-size: 12px; }
+.switch { position: relative; width: 44px; height: 26px; flex: 0 0 auto; padding: 0; border: 0; border-radius: 13px; background: var(--switch-off); cursor: pointer; }
+.switch::after { content: ""; position: absolute; left: 4px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--switch-thumb); transition: left .1s ease, background .1s ease; }
+.switch.on { background: var(--primary); }
+.switch.on::after { left: 20px; background: var(--on-primary); }
+.text-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 40px; padding: 4px 8px; border: 0; border-radius: 14px; background: var(--surface-2); color: var(--text); font-size: 13px; font-weight: 500; line-height: 1.2; cursor: pointer; }
+.text-btn:hover { background: var(--surface-3); }
+.text-btn.danger { background: var(--error-container); color: var(--error); }
+.text-btn.danger:hover { background: var(--error-hover); }
+.settings-note { grid-column: 1 / -1; margin: 0 2px; color: var(--text-3); font-size: 11px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<header class="preview-header">
+  <span class="preview-name">Thor Touch</span>
+  <span class="preview-sub">bottom-screen preview</span>
+  <a class="preview-link" href="home-discovery.html">Home screen →</a>
+  <div class="preview-options">
+    <label>Theme
+      <select id="p-theme"><option value="night">Night</option><option value="ember">Ember</option><option value="paper">Paper</option><option value="mist">Mist</option></select>
+    </label>
+    <label>Mode
+      <select id="p-mode"><option value="trackpad">Trackpad</option><option value="keyboard">Keyboard</option></select>
+    </label>
+    <label>Keyboard page
+      <select id="p-page"><option value="letters">ABC</option><option value="symbols">123</option><option value="symbols2">#+=</option><option value="pc">Keys</option></select>
+    </label>
+    <label>Controls position
+      <select id="p-placement"><option value="auto">Auto</option><option value="right">Right</option><option value="top">Top</option></select>
+    </label>
+    <label>Opening hints
+      <select id="p-hints"><option value="1">0–5 s</option><option value="0">After 5 s</option></select>
+    </label>
+    <label>Screen
+      <select id="p-panel"><option value="screen">Controls</option><option value="settings">Settings</option></select>
+    </label>
+  </div>
+</header>
+
+<main class="preview-stage">
+  <div class="device" id="device"><div class="screen" id="screen" aria-label="Thor Touch bottom-screen mockup"></div></div>
+</main>
+<p class="preview-footer">Design preview only · bottom screen target 1240 × 1080 px (472 × 411 dp at 2.625× density) · Auto puts controls on top for the keyboard and on the right for the trackpad</p>
+
+<script>
+(() => {
+  'use strict';
+
+  const params = new URLSearchParams(location.search);
+  const shot = params.get('shot') === '1';
+  if (shot) document.body.classList.add('shot');
+
+  const screenEl = document.getElementById('screen');
+  const deviceEl = document.getElementById('device');
+  const selectEls = { theme: 'p-theme', mode: 'p-mode', page: 'p-page', placement: 'p-placement', hints: 'p-hints', panel: 'p-panel' };
+  const allowed = (value, list, fallback) => list.includes(value) ? value : fallback;
+
+  const state = {
+    theme: allowed(params.get('theme'), ['night', 'ember', 'paper', 'mist'], 'night'),
+    mode: allowed(params.get('mode'), ['trackpad', 'keyboard'], 'trackpad'),
+    page: allowed(params.get('page'), ['letters', 'symbols', 'symbols2', 'pc'], 'letters'),
+    placement: allowed(params.get('placement'), ['auto', 'right', 'top'], 'auto'),
+    settings: params.get('settings') === '1' || params.get('panel') === 'settings',
+    hints: params.get('hints') !== '0',
+    zoom: 100,
+    speed: 1.4,
+    scroll: 'natural',
+    haptic: true,
+    mods: new Set()
+  };
+  document.documentElement.dataset.theme = state.theme;
+
+  function esc(value) {
+    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function icon(name) {
+    const open = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+    const icons = {
+      keyboard: open + '<rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M6 9.5h.01M9.5 9.5h.01M13 9.5h.01M16.5 9.5h.01M7.5 14h9"/></svg>',
+      touchpad: open + '<rect x="6" y="3" width="12" height="18" rx="3.5"/><path d="M9 15h6"/></svg>',
+      settings: open + '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.52 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.52-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01A1.65 1.65 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>',
+      back: open + '<path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+      arrows: open + '<path d="M8 5 4 9l4 4M4 9h16M16 19l4-4-4-4M20 15H4"/></svg>',
+      shift: open + '<path d="M12 20V5M6.5 10.5 12 5l5.5 5.5"/></svg>',
+      backspace: open + '<path d="M9 5h10.2A1.8 1.8 0 0 1 21 6.8v10.4a1.8 1.8 0 0 1-1.8 1.8H9L3 12l6-7Z"/><path d="m11.2 9.2 5.6 5.6M16.8 9.2l-5.6 5.6"/></svg>',
+      chevronUp: open + '<path d="m6 15 6-6 6 6"/></svg>',
+      chevronDown: open + '<path d="m6 9 6 6 6-6"/></svg>',
+      chevronLeft: open + '<path d="m15 6-6 6 6 6"/></svg>',
+      chevronRight: open + '<path d="m9 6 6 6-6 6"/></svg>'
+    };
+    return icons[name] || '';
+  }
+
+  function effectivePlacement() {
+    if (state.placement === 'auto') return state.mode === 'keyboard' ? 'top' : 'right';
+    return state.placement;
+  }
+
+  function controlsMarkup() {
+    const nextMode = state.mode === 'trackpad' ? 'keyboard' : 'trackpad';
+    const nextLabel = nextMode === 'keyboard' ? 'Keyboard' : 'Touchpad';
+    const nextIcon = nextMode === 'keyboard' ? 'keyboard' : 'touchpad';
+    return `
+      <aside class="controls" aria-label="Screen controls">
+        <button class="mode-btn" type="button" data-action="toggle-mode" aria-label="Switch to ${nextLabel}">
+          <span class="mode-icon">${icon(nextIcon)}</span><span>${nextLabel}</span>
+        </button>
+        <section class="zoom" aria-label="Zoom controls">
+          <div class="group-label">Zoom</div>
+          <div class="zoom-controls">
+            <button class="zoom-btn" type="button" data-action="zoom-out" aria-label="Zoom out">−</button>
+            <output class="zoom-value" aria-live="polite" title="Above 100%, the top screen follows the pointer">${state.zoom}%</output>
+            <button class="zoom-btn" type="button" data-action="zoom-in" aria-label="Zoom in">+</button>
+            <button class="zoom-btn fit" type="button" data-action="zoom-fit" aria-label="Fit remote screen">Fit</button>
+          </div>
+        </section>
+        <div class="spacer"></div>
+        <button class="settings-btn" type="button" data-action="settings" aria-label="Settings">${icon('settings')}<span>Settings</span></button>
+      </aside>`;
+  }
+
+  function key(label, opts = {}) {
+    const { cls = '', weight = 1, mod = '', action = '', page = '', html = null, aria = null } = opts;
+    let extraClass = '';
+    const attrs = [];
+    if (mod) {
+      extraClass += ' mod' + (state.mods.has(mod) ? ' active' : '');
+      attrs.push('data-mod="' + esc(mod) + '"');
+    }
+    if (action) attrs.push('data-action="' + esc(action) + '"');
+    if (page) attrs.push('data-page="' + esc(page) + '"');
+    const content = html !== null ? html : esc(label);
+    return '<button type="button" class="key ' + cls + extraClass + '" style="flex:' + weight + ' 1 0" data-key="' + esc(label) + '" ' + attrs.join(' ') + ' aria-label="' + esc(aria || label) + '">' + content + '</button>';
+  }
+
+  function modChip(label, code) {
+    return '<button type="button" class="chip mod' + (state.mods.has(code) ? ' active' : '') + '" data-mod="' + code + '" aria-label="' + label + '">' + label + '</button>';
+  }
+
+  function pcStripMarkup() {
+    return `
+      <div class="pc-strip" aria-label="PC keys">
+        <button type="button" class="chip" data-key="Escape">Esc</button>
+        <button type="button" class="chip" data-key="Tab">Tab</button>
+        ${modChip('Ctrl', 'Control')}
+        ${modChip('Alt', 'Alt')}
+        <button type="button" class="chip keys-link" data-action="page" data-page="pc" aria-label="Show PC keys">${icon('arrows')}<span>Keys</span></button>
+      </div>`;
+  }
+
+  function lettersMarkup() {
+    const r1 = ['q','w','e','r','t','y','u','i','o','p'].map(c => key(c)).join('');
+    const r2 = ['a','s','d','f','g','h','j','k','l'].map(c => key(c)).join('');
+    const r3 = key('Shift', { cls: 'fn', weight: 1.5, mod: 'Shift', html: icon('shift'), aria: 'Shift' })
+      + ['z','x','c','v','b','n','m'].map(c => key(c)).join('')
+      + key('Backspace', { cls: 'fn', weight: 1.5, html: icon('backspace'), aria: 'Backspace' });
+    const r4 = key('?123', { cls: 'fn', weight: 1.5, action: 'page', page: 'symbols', aria: 'Numbers and symbols' })
+      + key(',', { aria: 'Comma' })
+      + key('space', { cls: 'space', weight: 4, aria: 'Space' })
+      + key('.', { aria: 'Period' })
+      + key('Enter', { cls: 'enter', weight: 1.5, aria: 'Enter' });
+    return `<div class="keyboard" role="group" aria-label="On-screen keyboard, letters">
+      <div class="krow">${r1}</div><div class="krow">${r2}</div><div class="krow">${r3}</div><div class="krow">${r4}</div>
+    </div>`;
+  }
+
+  function symbolsMarkup() {
+    const r1 = ['1','2','3','4','5','6','7','8','9','0'].map(c => key(c)).join('');
+    const r2 = ['-','/',':',';','(',')','$','&','@','"'].map(c => key(c)).join('');
+    const r3 = key('#+=', { cls: 'fn', weight: 1.5, action: 'page', page: 'symbols2', aria: 'More symbols' })
+      + key(',') + key('?') + key('!') + key("'")
+      + key('Backspace', { cls: 'fn', weight: 1.5, html: icon('backspace'), aria: 'Backspace' });
+    const r4 = key('ABC', { cls: 'fn', weight: 1.5, action: 'page', page: 'letters', aria: 'Letters' })
+      + key(',') + key('space', { cls: 'space', weight: 4, aria: 'Space' }) + key('.')
+      + key('Enter', { cls: 'enter', weight: 1.5, aria: 'Enter' });
+    return `<div class="keyboard" role="group" aria-label="On-screen keyboard, numbers and symbols">
+      <div class="krow">${r1}</div><div class="krow">${r2}</div><div class="krow">${r3}</div><div class="krow">${r4}</div>
+    </div>`;
+  }
+
+  function symbols2Markup() {
+    const r1 = ['~','^','|','<','>','{','}','[',']','%'].map(c => key(c)).join('');
+    const r2 = ['+','=','_','-','/','\\',':',';','"','#'].map(c => key(c)).join('');
+    const r3 = key(',', { weight: 1.25 }) + key('.', { weight: 1.25 }) + key('?', { weight: 1.25 })
+      + key('!', { weight: 1.25 }) + key("'", { weight: 1.25 })
+      + key('Backspace', { cls: 'fn', weight: 1.6, html: icon('backspace'), aria: 'Backspace' });
+    const r4 = key('ABC', { cls: 'fn', weight: 1.5, action: 'page', page: 'letters', aria: 'Letters' })
+      + key('space', { cls: 'space', weight: 5, aria: 'Space' }) + key('.') + key('Enter', { cls: 'enter', weight: 1.5, aria: 'Enter' });
+    return `<div class="keyboard" role="group" aria-label="On-screen keyboard, more symbols">
+      <div class="krow">${r1}</div><div class="krow">${r2}</div><div class="krow">${r3}</div><div class="krow">${r4}</div>
+    </div>`;
+  }
+
+  function pcMarkup() {
+    const r1 = ['Esc','Tab','Home','End','Del'].map(c => key(c, { cls: 'fn', weight: 1.2 })).join('');
+    const r2 = ['←','↑','↓','→','Win'].map(c => key(c, { cls: 'fn arrow', weight: 1.2 })).join('');
+    const r3 = key('PgUp', { cls: 'fn' }) + key('PgDn', { cls: 'fn' })
+      + key('Ctrl+Alt+Del', { cls: 'fn cad', weight: 2.1, aria: 'Control Alt Delete' });
+    const r4 = key('ABC', { cls: 'fn', weight: 1.5, action: 'page', page: 'letters', aria: 'Letters' })
+      + key('space', { cls: 'space', weight: 4, aria: 'Space' })
+      + key('Backspace', { cls: 'fn', weight: 1.5, html: icon('backspace'), aria: 'Backspace' })
+      + key('Enter', { cls: 'enter', weight: 1.5, aria: 'Enter' });
+    return `<div class="keyboard" role="group" aria-label="On-screen keyboard, PC keys">
+      <div class="krow">${r1}</div><div class="krow">${r2}</div><div class="krow">${r3}</div><div class="krow">${r4}</div>
+    </div>`;
+  }
+
+  function keyboardMarkup() {
+    let kb = lettersMarkup();
+    if (state.page === 'symbols') kb = symbolsMarkup();
+    else if (state.page === 'symbols2') kb = symbols2Markup();
+    else if (state.page === 'pc') kb = pcMarkup();
+    return `<div class="kb-wrap">${pcStripMarkup()}${kb}</div>`;
+  }
+
+  function trackpadMarkup() {
+    return `
+      <section class="trackpad" aria-label="Trackpad with scroll strips">
+        <div class="pad-main" aria-label="Pointer pad">
+          <div class="pad-center">
+            <div class="pad-title">Trackpad</div>
+            <div class="pad-sub">Drag to move the pointer.</div>
+            <div class="pad-tips">Tap: left-click · Hold + drag: grab<br>Two-finger tap: right-click</div>
+          </div>
+        </div>
+        <div class="pad-vscroll" aria-label="Vertical scroll strip">
+          <span class="rail-arrow">${icon('chevronUp')}</span><span class="rail-label">Scroll</span><span class="rail-arrow">${icon('chevronDown')}</span>
+        </div>
+        <div class="pad-hscroll" aria-label="Horizontal scroll strip">
+          <span class="rail-arrow">${icon('chevronLeft')}</span><span class="rail-label">Scroll</span><span class="rail-arrow">${icon('chevronRight')}</span>
+        </div>
+      </section>`;
+  }
+
+  function settingsMarkup() {
+    const placementButton = (value, label) => '<button type="button" data-action="placement" data-placement="' + value + '" class="' + (state.placement === value ? 'active' : '') + '">' + label + '</button>';
+    const scrollButton = (value, label) => '<button type="button" data-action="scroll" data-scroll="' + value + '" class="' + (state.scroll === value ? 'active' : '') + '">' + label + '</button>';
+    const autoNow = state.mode === 'keyboard' ? 'top bar' : 'right rail';
+    const actual = state.placement === 'auto' ? 'Auto now: ' + autoNow : 'Always on the ' + state.placement;
+    return `
+      <section class="settings" aria-label="Settings">
+        <header class="settings-bar">
+          <button class="icon-btn" type="button" data-action="back" aria-label="Back">${icon('back')}</button>
+          <h1>Settings</h1>
+          <div class="settings-status"><span class="live-dot"></span><span>Connected</span></div>
+        </header>
+        <div class="settings-body">
+          <div class="settings-col">
+            <section class="set-card">
+              <div class="set-label">Controls</div>
+              <div class="set-title">Position</div>
+              <div class="set-caption">Auto uses the top bar for the keyboard and the right rail for the trackpad.</div>
+              <div class="segmented" role="group" aria-label="Controls position">${placementButton('auto', 'Auto')}${placementButton('right', 'Right')}${placementButton('top', 'Top')}</div>
+              <div class="set-caption">${actual}</div>
+            </section>
+            <section class="set-card">
+              <div class="set-label">Trackpad</div>
+              <div class="set-row"><span class="set-title">Pointer speed</span><div class="stepper" aria-label="Pointer speed"><button type="button" data-action="speed-down" aria-label="Slower pointer">−</button><output>${state.speed.toFixed(1)}×</output><button type="button" data-action="speed-up" aria-label="Faster pointer">+</button></div></div>
+              <div class="set-row"><span class="set-title">Haptic tick</span><button type="button" class="switch${state.haptic ? ' on' : ''}" data-action="haptic" role="switch" aria-checked="${state.haptic}" aria-label="Haptic tick"></button></div>
+            </section>
+          </div>
+          <div class="settings-col">
+            <section class="set-card">
+              <div class="set-label">Scroll</div>
+              <div class="set-title">Direction</div>
+              <div class="set-caption">Natural follows your finger.</div>
+              <div class="segmented" role="group" aria-label="Scroll direction">${scrollButton('natural', 'Natural')}${scrollButton('reverse', 'Reverse')}</div>
+            </section>
+            <section class="set-card">
+              <div class="set-label">Session</div>
+              <button class="text-btn" type="button" data-action="release">Release stuck keys &amp; mouse buttons</button>
+              <button class="text-btn danger" type="button" data-action="end">End session</button>
+            </section>
+          </div>
+          <p class="settings-note">Zoom above 100% keeps the top screen following the pointer. The opening trackpad hints fade after 5 seconds.</p>
+        </div>
+      </section>`;
+  }
+
+  function render() {
+    if (state.settings) {
+      screenEl.className = 'screen settings-view';
+      screenEl.innerHTML = settingsMarkup();
+    } else {
+      const placement = effectivePlacement();
+      const content = state.mode === 'keyboard' ? keyboardMarkup() : trackpadMarkup();
+      screenEl.className = 'screen placement-' + placement + (state.hints ? '' : ' hints-off');
+      screenEl.innerHTML = '<div class="content">' + content + '</div>' + controlsMarkup();
+    }
+    syncSelects();
+    if (!shot) fitPreview();
+  }
+
+  function syncSelects() {
+    const values = { theme: state.theme, mode: state.mode, page: state.page, placement: state.placement, hints: state.hints ? '1' : '0', panel: state.settings ? 'settings' : 'screen' };
+    for (const [name, id] of Object.entries(selectEls)) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (el.value !== values[name]) el.value = values[name];
+    }
+  }
+
+  function fitPreview() {
+    if (shot) return;
+    const header = document.querySelector('.preview-header').getBoundingClientRect().height;
+    const footer = document.querySelector('.preview-footer').getBoundingClientRect().height;
+    const availableW = Math.max(300, window.innerWidth - 40);
+    const availableH = Math.max(260, window.innerHeight - header - footer - 34);
+    const scale = Math.max(0.45, Math.min(4.2, availableW / 472.38, availableH / 411.43));
+    deviceEl.style.width = (472.38 * scale) + 'px';
+    deviceEl.style.height = (411.43 * scale) + 'px';
+    document.getElementById('screen').style.transform = 'scale(' + scale + ')';
+  }
+
+  document.querySelector('.preview-options').addEventListener('change', event => {
+    const id = event.target.id;
+    const value = event.target.value;
+    if (id === 'p-theme') { state.theme = value; document.documentElement.dataset.theme = value; }
+    else if (id === 'p-mode') { state.mode = value; state.settings = false; }
+    else if (id === 'p-page') { state.page = value; state.mode = 'keyboard'; state.settings = false; }
+    else if (id === 'p-placement') { state.placement = value; }
+    else if (id === 'p-hints') { state.hints = value === '1'; }
+    else if (id === 'p-panel') { state.settings = value === 'settings'; }
+    render();
+  });
+
+  screenEl.addEventListener('click', event => {
+    const modButton = event.target.closest('[data-mod]');
+    if (modButton) {
+      const code = modButton.dataset.mod;
+      if (state.mods.has(code)) state.mods.delete(code); else state.mods.add(code);
+      render();
+      return;
+    }
+    const actionButton = event.target.closest('[data-action]');
+    if (!actionButton) return;
+    const action = actionButton.dataset.action;
+    if (action === 'toggle-mode') { state.mode = state.mode === 'trackpad' ? 'keyboard' : 'trackpad'; state.settings = false; }
+    else if (action === 'zoom-in') state.zoom = Math.min(200, state.zoom + 10);
+    else if (action === 'zoom-out') state.zoom = Math.max(50, state.zoom - 10);
+    else if (action === 'zoom-fit') state.zoom = 100;
+    else if (action === 'settings') state.settings = true;
+    else if (action === 'back') state.settings = false;
+    else if (action === 'page') { state.page = actionButton.dataset.page; state.mode = 'keyboard'; state.settings = false; }
+    else if (action === 'placement') state.placement = actionButton.dataset.placement;
+    else if (action === 'speed-down') state.speed = Math.max(0.6, Math.round((state.speed - 0.1) * 10) / 10);
+    else if (action === 'speed-up') state.speed = Math.min(2.5, Math.round((state.speed + 0.1) * 10) / 10);
+    else if (action === 'scroll') state.scroll = actionButton.dataset.scroll;
+    else if (action === 'haptic') state.haptic = !state.haptic;
+    else if (action === 'release' || action === 'end') return;
+    render();
+  });
+
+  window.addEventListener('resize', () => { if (!shot) fitPreview(); });
+  window.addEventListener('load', () => { if (!shot) fitPreview(); });
+  render();
+})();
+</script>
+</body>
+</html>

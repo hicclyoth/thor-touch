@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thor Touch — home screen preview</title>
+<style>
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+:root {
+  --bg: #101214;
+  --surface: #15181b;
+  --surface-2: #1d2125;
+  --surface-3: #272b30;
+  --text: #e3e4e7;
+  --text-2: #a3aab2;
+  --text-3: #747c84;
+  --line: #2b3036;
+  --line-soft: rgba(163, 170, 178, .2);
+  --line-faint: rgba(163, 170, 178, .1);
+  --primary: #a8c7fa;
+  --on-primary: #0b2e4e;
+  --primary-hover: #b9d1fc;
+  --primary-container: #1c334a;
+  --on-primary-container: #d4e4ff;
+  --ink: #1b2d3d;
+  --on-ink: #e3e4e7;
+  --host-meta: #9bb4c5;
+  --error: #ffb4ab;
+  --error-container: #3c1e1c;
+  --ok: #7bda9a;
+}
+html[data-theme="ember"] {
+  --bg: #171914;
+  --surface: #20231c;
+  --surface-2: #2c3026;
+  --surface-3: #3c4134;
+  --text: #ede5d4;
+  --text-2: #b6ae9c;
+  --text-3: #8e8778;
+  --line: #5b5d4e;
+  --line-soft: rgba(237, 229, 212, .22);
+  --line-faint: rgba(237, 229, 212, .13);
+  --primary: #f06a33;
+  --on-primary: #1c130b;
+  --primary-hover: #f37d4a;
+  --primary-container: #ede4d2;
+  --on-primary-container: #1a1c17;
+  --ink: #e9e0ce;
+  --on-ink: #1a1c17;
+  --host-meta: #625d50;
+  --error: #ffb4a8;
+  --error-container: #422620;
+  --ok: #82c896;
+}
+html[data-theme="paper"] {
+  --bg: #efe8d8;
+  --surface: #e4dccb;
+  --surface-2: #d8cfbc;
+  --surface-3: #c9bfa8;
+  --text: #1b1c18;
+  --text-2: #575a4f;
+  --text-3: #78796c;
+  --line: #25261f;
+  --line-soft: rgba(28, 29, 24, .26);
+  --line-faint: rgba(28, 29, 24, .13);
+  --primary: #ee5b25;
+  --on-primary: #1c130b;
+  --primary-hover: #f36d3b;
+  --primary-container: #1d221d;
+  --on-primary-container: #f4eedf;
+  --ink: #1d221d;
+  --on-ink: #f4eedf;
+  --host-meta: #b8b6a9;
+  --error: #a83322;
+  --error-container: #f1d7cd;
+  --ok: #4f8d64;
+}
+html[data-theme="mist"] {
+  --bg: #e9eff0;
+  --surface: #dfe7e9;
+  --surface-2: #d3dee1;
+  --surface-3: #c3d1d5;
+  --text: #1b282e;
+  --text-2: #51646c;
+  --text-3: #75868c;
+  --line: #1e2c32;
+  --line-soft: rgba(30, 44, 50, .24);
+  --line-faint: rgba(30, 44, 50, .12);
+  --primary: #205f8a;
+  --on-primary: #f4fbff;
+  --primary-hover: #2c73a2;
+  --primary-container: #1e2b31;
+  --on-primary-container: #eef6f9;
+  --ink: #1e3039;
+  --on-ink: #eef7fa;
+  --host-meta: #a3b8c0;
+  --error: #a13a2a;
+  --error-container: #f1d9d3;
+  --ok: #377a63;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: "IBM Plex Sans", "Segoe UI", sans-serif; font-size: 14px; }
+button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+a { color: var(--text); }
+svg { display: block; }
+
+.preview-header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 18px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.preview-name { font-weight: 600; font-size: 15px; color: var(--text); }
+.preview-sub { color: var(--text-2); font-size: 12px; }
+.preview-link { margin-left: auto; font-size: 12px; text-decoration: none; color: var(--text); border-bottom: 1px solid var(--line); }
+.preview-options { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.preview-options label { display: flex; align-items: center; gap: 5px; color: var(--text-2); font-size: 11px; }
+.preview-options select { border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 12px; }
+.preview-stage { display: flex; justify-content: center; align-items: flex-start; padding: 16px 20px 10px; }
+.device { position: relative; flex: 0 0 auto; overflow: hidden; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--bg); box-shadow: 5px 5px 0 var(--line-faint); }
+.screen { position: absolute; left: 0; top: 0; width: 731.43px; height: 411.43px; overflow: hidden; display: flex; flex-direction: column; transform-origin: top left; background: var(--bg); color: var(--text); font-family: "IBM Plex Sans", Roboto, sans-serif; }
+.preview-footer { padding: 0 20px 14px; color: var(--text-2); font-size: 11px; text-align: center; }
+body.shot { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+body.shot .preview-header, body.shot .preview-footer { display: none; }
+body.shot .preview-stage { display: block; padding: 0; margin: 0; }
+body.shot .device { width: 1920px !important; height: 1080px !important; border-radius: 0; box-shadow: none; border: 0; }
+body.shot .screen { transform: scale(2.625) !important; }
+
+/* the home screen, laid out in dp-like units at 731.43 × 411.43 */
+.topline { display: flex; align-items: center; flex: 0 0 44px; gap: 12px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 8px; color: var(--text); font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+.brand-mark { display: flex; align-items: center; justify-content: center; width: 21px; height: 21px; border-radius: 4px; background: var(--primary); color: var(--on-primary); font-family: "IBM Plex Mono", monospace; font-size: 10px; font-weight: 600; letter-spacing: -.04em; }
+.topline .net { display: flex; align-items: center; gap: 6px; margin-left: auto; color: var(--text-2); font-family: "IBM Plex Mono", monospace; font-size: 10.5px; }
+.topline .net svg { width: 16px; height: 16px; }
+.topline .gear { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.topline .gear:hover { background: var(--surface-2); }
+.topline .gear svg { width: 20px; height: 20px; }
+
+.home { display: flex; flex: 1 1 auto; flex-direction: column; gap: 13px; min-height: 0; padding: 14px 20px 11px; }
+.home-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.home-kicker { margin-bottom: 4px; color: var(--text-2); font-family: "IBM Plex Mono", monospace; font-size: 9.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+.home-head h1 { margin: 0; color: var(--text); font-size: 29px; font-weight: 600; letter-spacing: -.035em; line-height: 1; }
+.outline-btn { display: flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 13px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--text); font-size: 12px; font-weight: 500; line-height: 1; cursor: pointer; }
+.outline-btn:hover { background: var(--surface-2); }
+.outline-btn svg { width: 16px; height: 16px; }
+
+.columns { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, .82fr); gap: 20px; flex: 1 1 auto; min-height: 0; }
+.pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.pane-head { display: flex; align-items: center; justify-content: space-between; min-height: 22px; margin-bottom: 7px; }
+.pane-label { color: var(--text-2); font-family: "IBM Plex Mono", monospace; font-size: 9.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+.text-action { display: flex; align-items: center; gap: 5px; padding: 2px 0; border: 0; background: transparent; color: var(--text); font-size: 11px; font-weight: 500; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-soft); text-underline-offset: 3px; }
+.text-action:hover { text-decoration-color: var(--text); }
+.text-action svg { width: 15px; height: 15px; }
+
+.host-card { display: flex; align-items: center; gap: 12px; min-height: 80px; padding: 13px 14px; border-radius: 12px; background: var(--ink); color: var(--on-ink); }
+.host-number { align-self: flex-start; padding-top: 1px; color: var(--primary); font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 500; letter-spacing: .05em; }
+.host-data { display: flex; flex: 1 1 auto; flex-direction: column; gap: 5px; min-width: 0; }
+.host-ip { overflow: hidden; color: var(--on-ink); font-family: "IBM Plex Mono", monospace; font-size: 20px; font-weight: 500; line-height: 1.1; text-overflow: ellipsis; white-space: nowrap; }
+.host-meta { color: var(--host-meta); font-family: "IBM Plex Mono", monospace; font-size: 9.5px; line-height: 1.2; letter-spacing: .03em; }
+.primary-btn { display: flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 12px; border: 0; border-radius: 9px; background: var(--primary); color: var(--on-primary); font-size: 12px; font-weight: 600; line-height: 1; cursor: pointer; }
+.primary-btn:hover { background: var(--primary-hover); }
+.primary-btn svg { width: 15px; height: 15px; }
+.scope-line { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 9px; border-top: 1px solid var(--line-soft); color: var(--text-3); font-family: "IBM Plex Mono", monospace; font-size: 9.5px; line-height: 1.35; }
+.scope-line svg { flex: 0 0 auto; width: 14px; height: 14px; }
+.scan-panel { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 12px; min-height: 0; padding: 10px 0 18px; }
+.scan-numbers { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; color: var(--text-2); font-family: "IBM Plex Mono", monospace; font-size: 11px; }
+.scan-numbers strong { color: var(--text); font-size: 24px; font-weight: 500; letter-spacing: -.02em; }
+.scan-numbers .fraction { color: var(--text-3); }
+.progress { height: 8px; overflow: hidden; border: 1px solid var(--line); background: transparent; }
+.progress span { display: block; height: 100%; background: var(--primary); }
+.scan-caption { color: var(--text-2); font-size: 12px; line-height: 1.4; }
+.cancel-link { align-self: flex-start; padding: 0; border: 0; background: transparent; color: var(--text-2); font-size: 11px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.no-host { display: flex; flex: 1; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; padding: 4px 0 14px; }
+.no-host .big { margin: 0; color: var(--text); font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.12; }
+.no-host p { max-width: 295px; margin: 0 0 4px; color: var(--text-2); font-size: 12px; line-height: 1.4; }
+.no-host .primary-btn { height: 38px; }
+.scan-meta { display: flex; align-items: center; gap: 8px; color: var(--text-3); font-family: "IBM Plex Mono", monospace; font-size: 9.5px; margin-top: 8px; }
+.scan-meta svg { flex: 0 0 auto; width: 14px; height: 14px; }
+
+.saved-list { display: flex; flex-direction: column; gap: 8px; }
+.saved-card { display: flex; flex-direction: column; gap: 11px; padding: 12px 13px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.saved-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.saved-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-size: 15px; font-weight: 600; line-height: 1.2; }
+.saved-ip { margin-top: 4px; color: var(--text-2); font-family: "IBM Plex Mono", monospace; font-size: 10px; line-height: 1.2; }
+.saved-card .primary-btn { height: 34px; align-self: flex-start; padding: 0 13px; }
+.saved-empty { display: flex; flex-direction: column; gap: 8px; padding: 16px 14px; border: 1px dashed var(--line-soft); border-radius: 12px; }
+.saved-empty .empty-mark { display: flex; align-items: center; gap: 8px; color: var(--text-2); font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .04em; text-transform: uppercase; }
+.saved-empty .empty-mark svg { width: 18px; height: 18px; }
+.saved-empty h2 { margin: 2px 0 0; color: var(--text); font-size: 15px; font-weight: 500; line-height: 1.2; }
+.saved-empty p { margin: 0; color: var(--text-2); font-size: 11.5px; line-height: 1.4; }
+.scope-card { display: flex; flex-direction: column; gap: 7px; margin-top: auto; padding: 12px 13px; border-radius: 12px; background: var(--surface); }
+.scope-card .label { color: var(--text-2); font-family: "IBM Plex Mono", monospace; font-size: 9.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+.scope-card p { margin: 0; color: var(--text-2); font-size: 11.5px; line-height: 1.4; }
+.saved-card .dots { flex: 0 0 auto; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text-2); cursor: pointer; }
+</style>
+</head>
+<body>
+<header class="preview-header">
+  <span class="preview-name">Thor Touch</span>
+  <span class="preview-sub">home-screen preview</span>
+  <a class="preview-link" href="thor-touch-design.html">Bottom screen →</a>
+  <div class="preview-options">
+    <label>Theme
+      <select id="p-theme"><option value="night">Night</option><option value="ember">Ember</option><option value="paper">Paper</option><option value="mist">Mist</option></select>
+    </label>
+    <label>Screen state
+      <select id="p-state"><option value="found">Found a PC</option><option value="saved">Found + saved</option><option value="scanning">Scanning</option><option value="empty">No results</option></select>
+    </label>
+  </div>
+</header>
+
+<main class="preview-stage">
+  <div class="device" id="device"><div class="screen" id="screen" aria-label="Thor Touch home-screen mockup"></div></div>
+</main>
+<p class="preview-footer">Design preview only · top screen target 1920 × 1080 px (731 × 411 dp at 2.625× density) · scanning is limited to your local Wi‑Fi network</p>
+
+<script>
+(() => {
+  'use strict';
+
+  const params = new URLSearchParams(location.search);
+  const shot = params.get('shot') === '1';
+  if (shot) document.body.classList.add('shot');
+  const screenEl = document.getElementById('screen');
+  const deviceEl = document.getElementById('device');
+  const allowed = (value, list, fallback) => list.includes(value) ? value : fallback;
+  const state = {
+    theme: allowed(params.get('theme'), ['night', 'ember', 'paper', 'mist'], 'night'),
+    view: allowed(params.get('state'), ['found', 'saved', 'scanning', 'empty'], 'found'),
+    progress: Math.max(0, Math.min(254, Number(params.get('progress')) || 96)),
+    timer: null
+  };
+  document.documentElement.dataset.theme = state.theme;
+
+  function esc(value) {
+    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function icon(name) {
+    const open = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+    const icons = {
+      wifi: open + '<path d="M3 9.3a14.4 14.4 0 0 1 18 0M6.4 12.7a9.2 9.2 0 0 1 11.2 0M9.8 16.1a4.2 4.2 0 0 1 4.4 0"/><circle cx="12" cy="19.3" r=".8" fill="currentColor" stroke="none"/></svg>',
+      gear: open + '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.52 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.52-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01A1.65 1.65 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>',
+      plus: open + '<path d="M12 5v14M5 12h14"/></svg>',
+      refresh: open + '<path d="M20 11a8 8 0 0 0-14.5-4.5L3 9M3 4v5h5M4 13a8 8 0 0 0 14.5 4.5L21 15M21 20v-5h-5"/></svg>',
+      arrow: open + '<path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+      monitor: open + '<rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M8 20h8M12 17v3"/></svg>',
+      lock: open + '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8.5 10V7.3a3.5 3.5 0 0 1 7 0V10M12 14v2"/></svg>',
+      dots: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>'
+    };
+    return icons[name] || '';
+  }
+
+  function hostCard() {
+    return `
+      <article class="host-card" aria-label="Found computer at 192.168.1.3">
+        <div class="host-number">01</div>
+        <div class="host-data">
+          <div class="host-ip">192.168.1.3</div>
+          <div class="host-meta">RDP · PORT 3389 · OPEN</div>
+        </div>
+        <button class="primary-btn" type="button" data-action="connect">Connect ${icon('arrow')}</button>
+      </article>`;
+  }
+
+  function nearbyMarkup() {
+    const scanMeta = '<div class="scan-meta">' + icon('lock') + '<span>Local network only · TCP 3389</span></div>';
+    if (state.view === 'scanning') {
+      const pct = Math.round(state.progress / 254 * 1000) / 10;
+      return `
+        <section class="pane discover" aria-label="Nearby computers">
+          <div class="pane-head"><span class="pane-label">Nearby on Wi‑Fi</span></div>
+          <div class="scan-panel">
+            <div class="scan-numbers"><strong>Scanning…</strong><span><span class="fraction">${String(state.progress).padStart(3, '0')} / 254</span></span></div>
+            <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
+            <p class="scan-caption">Checking every address on 192.168.1.0/24 for an open RDP port.</p>
+            <button class="cancel-link" type="button" data-action="cancel">Cancel scan</button>
+          </div>
+          ${scanMeta}
+        </section>`;
+    }
+    if (state.view === 'empty') {
+      return `
+        <section class="pane discover" aria-label="Nearby computers">
+          <div class="pane-head"><span class="pane-label">Nearby on Wi‑Fi</span><button class="text-action" type="button" data-action="scan">${icon('refresh')}Scan again</button></div>
+          <div class="no-host">
+            <p class="big">No RDP computers found.</p>
+            <p>Make sure Remote Desktop is turned on for the Windows PC, then scan 192.168.1.0/24 again.</p>
+            <button class="primary-btn" type="button" data-action="scan">${icon('refresh')}Scan network</button>
+          </div>
+          ${scanMeta}
+        </section>`;
+    }
+    return `
+      <section class="pane discover" aria-label="Nearby computers">
+        <div class="pane-head"><span class="pane-label">Nearby on Wi‑Fi</span><button class="text-action" type="button" data-action="scan">${icon('refresh')}Scan again</button></div>
+        ${hostCard()}
+        <div class="scope-line">${icon('lock')}<span>Checks TCP 3389 on 192.168.1.0/24. Nothing leaves your Wi‑Fi.</span></div>
+      </section>`;
+  }
+
+  function savedPaneMarkup() {
+    let content;
+    if (state.view === 'saved') {
+      content = `
+        <div class="saved-list">
+          <article class="saved-card" aria-label="Saved computer DESKTOP-83FBCG3">
+            <div class="saved-top">
+              <div>
+                <div class="saved-name">DESKTOP-83FBCG3</div>
+                <div class="saved-ip">192.168.1.3 · RDP</div>
+              </div>
+              <button class="dots" type="button" aria-label="Computer options">${icon('dots')}</button>
+            </div>
+            <button class="primary-btn" type="button" data-action="connect">Connect ${icon('arrow')}</button>
+          </article>
+        </div>`;
+    } else {
+      content = `
+        <div class="saved-empty">
+          <div class="empty-mark">${icon('monitor')}<span>00 saved</span></div>
+          <h2>No saved computers yet.</h2>
+          <p>Connect once and the PC will stay here for next time.</p>
+        </div>`;
+    }
+    return `
+      <aside class="pane saved-pane" aria-label="Saved computers">
+        <div class="pane-head"><span class="pane-label">Saved</span></div>
+        ${content}
+        <div class="scope-card">
+          <div class="label">Scan scope</div>
+          <p>Thor Touch checks port 3389 across this Wi‑Fi network only. No account and no cloud service.</p>
+        </div>
+      </aside>`;
+  }
+
+  function render() {
+    screenEl.innerHTML = `
+      <header class="topline">
+        <div class="brand"><span class="brand-mark">TT</span><span>Thor Touch</span></div>
+        <div class="net">${icon('wifi')}<span>192.168.1.0/24</span></div>
+        <button class="gear" type="button" aria-label="Settings">${icon('gear')}</button>
+      </header>
+      <main class="home">
+        <div class="home-head">
+          <div><div class="home-kicker">Local network</div><h1>Connect</h1></div>
+          <button class="outline-btn" type="button" data-action="manual">${icon('plus')}Add by IP</button>
+        </div>
+        <div class="columns">${nearbyMarkup()}${savedPaneMarkup()}</div>
+      </main>`;
+    syncControls();
+    if (!shot) fitPreview();
+  }
+
+  function syncControls() {
+    const el = document.getElementById('p-state');
+    if (el && el.value !== state.view) el.value = state.view;
+    const themeEl = document.getElementById('p-theme');
+    if (themeEl && themeEl.value !== state.theme) themeEl.value = state.theme;
+  }
+
+  function fitPreview() {
+    if (shot) return;
+    const header = document.querySelector('.preview-header').getBoundingClientRect().height;
+    const footer = document.querySelector('.preview-footer').getBoundingClientRect().height;
+    const availableW = Math.max(400, window.innerWidth - 40);
+    const availableH = Math.max(260, window.innerHeight - header - footer - 34);
+    const scale = Math.max(0.45, Math.min(4.2, availableW / 731.43, availableH / 411.43));
+    deviceEl.style.width = (731.43 * scale) + 'px';
+    deviceEl.style.height = (411.43 * scale) + 'px';
+    screenEl.style.transform = 'scale(' + scale + ')';
+  }
+
+  function stopScan() {
+    if (state.timer) { clearInterval(state.timer); state.timer = null; }
+  }
+
+  function startPreviewScan() {
+    stopScan();
+    state.view = 'scanning';
+    state.progress = 0;
+    render();
+    state.timer = setInterval(() => {
+      state.progress = Math.min(254, state.progress + 7);
+      if (state.progress >= 254) { stopScan(); state.view = 'found'; }
+      render();
+    }, 80);
+  }
+
+  document.getElementById('p-state').addEventListener('change', event => {
+    stopScan();
+    state.view = allowed(event.target.value, ['found', 'saved', 'scanning', 'empty'], 'found');
+    if (state.view === 'scanning') state.progress = 96;
+    render();
+  });
+
+  document.getElementById('p-theme').addEventListener('change', event => {
+    state.theme = allowed(event.target.value, ['night', 'ember', 'paper', 'mist'], 'night');
+    document.documentElement.dataset.theme = state.theme;
+    render();
+  });
+
+  screenEl.addEventListener('click', event => {
+    const button = event.target.closest('[data-action]');
+    if (!button) return;
+    const action = button.dataset.action;
+    if (action === 'scan') startPreviewScan();
+    else if (action === 'cancel') { stopScan(); state.view = 'found'; render(); }
+  });
+
+  window.addEventListener('resize', () => { if (!shot) fitPreview(); });
+  window.addEventListener('load', () => { if (!shot) fitPreview(); });
+  render();
+})();
+</script>
+</body>
+</html>
