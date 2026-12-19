@@ -56,8 +56,9 @@ Night is the restored dark direction. The layout is identical across themes; onl
 
 - **Trackpad mode / Auto:** 5/6 trackpad on the left, 1/6 controls rail on the right.
   - Main area: drag moves the pointer; tap = left click; press-and-hold then drag = grab; two-finger tap = right click.
-  - Right 48 dp strip of the trackpad = vertical scroll.
-  - Bottom 48 dp strip = horizontal scroll; spans the trackpad width.
+  - Right 72 dp strip of the trackpad = vertical scroll. Only a mostly vertical drag scrolls; a sideways move is ignored. The boundary and grip lines are deliberately faint.
+  - Bottom 72 dp strip = horizontal scroll; spans the trackpad width and behaves symmetrically.
+  - Entering either scroll strip gives one haptic tick, not a tick on every step.
   - The opening hints (gesture text + scroll labels + arrows) show for **5 seconds**. Then only a faint 2 dp grip line and a subtle divider remain. `hints=0` shows that steady state.
 - **Keyboard mode / Auto:** controls become a top bar so the keyboard spans the full 5/6+1/6 width, like a phone keyboard.
   - Letter page: `q w e r t y u i o p` / `a s d f g h j k l` / Shift · `z x c v b n m` · backspace / `?123` · comma · Space · period · Enter.
@@ -65,7 +66,7 @@ Night is the restored dark direction. The layout is identical across themes; onl
   - **Keys** page: Esc, Tab, Home, End, Del, arrows, Win, PgUp/PgDn, Ctrl+Alt+Del. Every key here is a normal press; **Win sends a single press/release** (it can open Start on its own) rather than latching.
   - Strip above every keyboard page: **Esc, Tab, Ctrl, Alt, Keys**. Ctrl and Alt latch for the next key and highlight; Esc and Tab are normal presses. Shift is the familiar up-arrow key on row three.
 - **Controls position:** `Auto` (keyboard = top, trackpad = right), `Right`, or `Top`; chosen in Settings.
-- **Zoom group:** clear `Zoom` label, `−`, percentage, `+`, and `Fit`. It adjusts the remote-view scale from Fit up to 400%, and the top-screen view pans to keep the pointer visible. Fit returns to the whole desktop.
+- **Zoom group:** clear `Zoom` label, `−`, percentage, `+`, and `Fit`. It adjusts the remote-view scale from Fit up to 400%. Beyond Fit, the view pans around a pointer held at the centre; Fit clears the offset and returns to the whole desktop.
 - **Settings:** controls position, pointer speed, haptic tick, scroll direction, theme, release stuck keys & mouse buttons, end session. Top app bar has a real back arrow.
 - **No gamepad UI.**
 

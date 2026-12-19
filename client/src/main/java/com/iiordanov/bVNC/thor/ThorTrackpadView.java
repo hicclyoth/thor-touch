@@ -47,6 +47,8 @@ public final class ThorTrackpadView extends View {
     private long downTime;
     private boolean moved;
     private boolean multiMoved;
+    private boolean scrollStartTicked;
+    private boolean railAxisDecided;
     private float scrollAccumulatorX, scrollAccumulatorY;
 
     private final Runnable longPress = new Runnable() {
@@ -64,7 +66,7 @@ public final class ThorTrackpadView extends View {
         this.theme = theme;
         this.controller = controller;
         slop = Math.max(dp(4), ViewConfiguration.get(context).getScaledTouchSlop());
-        railSize = dp(48);
+        railSize = dp(72);
         scrollStepPixels = dp(18);
         setFocusable(false);
     }
@@ -133,12 +135,16 @@ public final class ThorTrackpadView extends View {
                 downTime = SystemClock.uptimeMillis();
                 moved = multiMoved = false;
                 scrollAccumulatorX = scrollAccumulatorY = 0;
+                scrollStartTicked = false;
+                railAxisDecided = false;
                 handler.removeCallbacks(longPress);
                 int zone = zoneAt(lastX, lastY);
                 if (zone == VSCROLL) {
                     state = VSCROLL;
+                    tick(HapticFeedbackConstants.KEYBOARD_TAP);
                 } else if (zone == HSCROLL) {
                     state = HSCROLL;
+                    tick(HapticFeedbackConstants.KEYBOARD_TAP);
                 } else {
                     state = TAP;
                     handler.postDelayed(longPress, LONG_PRESS_MS);
@@ -151,6 +157,7 @@ public final class ThorTrackpadView extends View {
                     handler.removeCallbacks(longPress);
                     state = MULTI;
                     multiMoved = false;
+                    scrollStartTicked = false;
                     downCentroidX = lastCentroidX = centroidX(event, -1);
                     downCentroidY = lastCentroidY = centroidY(event, -1);
                     scrollAccumulatorX = scrollAccumulatorY = 0;
@@ -185,6 +192,10 @@ public final class ThorTrackpadView extends View {
                     float cx = centroidX(event, -1), cy = centroidY(event, -1);
                     float dx = cx - lastCentroidX, dy = cy - lastCentroidY;
                     if (Math.hypot(cx - downCentroidX, cy - downCentroidY) > slop) {
+                        if (!scrollStartTicked) {
+                            scrollStartTicked = true;
+                            tick(HapticFeedbackConstants.KEYBOARD_TAP);
+                        }
                         multiMoved = true;
                         addScroll(dx, dy);
                     }
@@ -193,6 +204,23 @@ public final class ThorTrackpadView extends View {
                     int index = event.findPointerIndex(activePointerId);
                     if (index < 0) return true;
                     float x = event.getX(index), y = event.getY(index);
+                    if (!railAxisDecided) {
+                        float totalX = x - downX, totalY = y - downY;
+                        if (Math.hypot(totalX, totalY) <= slop) return true;
+                        railAxisDecided = true;
+                        boolean alongRail = state == VSCROLL
+                                ? Math.abs(totalY) > Math.abs(totalX)
+                                : Math.abs(totalX) > Math.abs(totalY);
+                        if (!alongRail) {
+                            // Touching the rail is not permission to scroll. Moving
+                            // sideways away from it must not consume the gesture.
+                            state = NONE;
+                            return true;
+                        }
+                        if (state == VSCROLL) addScroll(0, totalY); else addScroll(totalX, 0);
+                        lastX = x; lastY = y;
+                        return true;
+                    }
                     float dx = x - lastX, dy = y - lastY;
                     if (state == VSCROLL) addScroll(0, dy); else addScroll(dx, 0);
                     lastX = x; lastY = y;
@@ -255,13 +283,9 @@ public final class ThorTrackpadView extends View {
         canvas.drawColor(theme.bg);
 
         if (showHints) {
-            paint.setStyle(Paint.Style.FILL);
-            paint.setColor(theme.surface);
-            canvas.drawRect(railLeft, 0, w, railTop, paint);
-            canvas.drawRect(0, railTop, w, h, paint);
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeWidth(dp(1));
-            paint.setColor(theme.line);
+            paint.setColor(withAlpha(theme.line, 0x33));
             canvas.drawLine(railLeft, 0, railLeft, railTop, paint);
             canvas.drawLine(0, railTop, w, railTop, paint);
             paint.setStyle(Paint.Style.FILL);
@@ -270,32 +294,36 @@ public final class ThorTrackpadView extends View {
             paint.setTextSize(sp(9));
             paint.setLetterSpacing(0.06f);
             paint.setTextAlign(Paint.Align.CENTER);
-            paint.setColor(theme.text2);
+            paint.setColor(theme.text3);
             canvas.save();
             canvas.rotate(-90, w - r / 2f, railTop / 2f);
             canvas.drawText("SCROLL", w - r / 2f, railTop / 2f + sp(3), paint);
             canvas.restore();
             paint.setLetterSpacing(0);
-            drawChevron(canvas, w - r / 2f, dp(24), dp(5), true, theme.text2);
-            drawChevron(canvas, w - r / 2f, railTop - dp(24), dp(5), false, theme.text2);
+            drawChevron(canvas, w - r / 2f, dp(24), dp(5), true, theme.text3);
+            drawChevron(canvas, w - r / 2f, railTop - dp(24), dp(5), false, theme.text3);
             float hxc = w / 2f;
             canvas.drawText("SCROLL", hxc, railTop + r / 2f + sp(3), paint);
-            drawChevron(canvas, hxc - dp(52), railTop + r / 2f, dp(5), true, theme.text2);
-            drawChevron(canvas, hxc + dp(52), railTop + r / 2f, dp(5), false, theme.text2);
+            drawChevron(canvas, hxc - dp(60), railTop + r / 2f, dp(5), true, theme.text3);
+            drawChevron(canvas, hxc + dp(60), railTop + r / 2f, dp(5), false, theme.text3);
 
             drawHint(canvas, railLeft, railTop, h);
         } else {
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeWidth(dp(1));
-            paint.setColor(theme.lineFaint);
+            paint.setColor(withAlpha(theme.line, 0x0D));
             canvas.drawLine(railLeft, 0, railLeft, railTop, paint);
             canvas.drawLine(0, railTop, w, railTop, paint);
             paint.setStrokeWidth(dp(2));
             paint.setStrokeCap(Paint.Cap.ROUND);
-            paint.setColor((theme.text3 & 0x00ffffff) | 0x80000000);
+            paint.setColor(withAlpha(theme.text3, 0x3D));
             canvas.drawLine(w - r / 2f, railTop / 2f - dp(24), w - r / 2f, railTop / 2f + dp(24), paint);
             canvas.drawLine(w / 2f - dp(24), railTop + r / 2f, w / 2f + dp(24), railTop + r / 2f, paint);
         }
+    }
+
+    private static int withAlpha(int color, int alpha) {
+        return (color & 0x00ffffff) | (alpha << 24);
     }
 
     private void drawHint(Canvas canvas, float mainWidth, float mainHeight, int totalHeight) {

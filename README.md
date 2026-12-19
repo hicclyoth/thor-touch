@@ -2,7 +2,7 @@
 
 **A real RDP desktop for the AYN Thor — with a keyboard and trackpad built for the second screen.**
 
-[![Download the signed release](https://img.shields.io/badge/download-v0.2.1%20signed%20APK-a8c7fa)](https://github.com/hicclyoth/thor-touch/releases/tag/v0.2.1)
+[![Download the signed release](https://img.shields.io/badge/download-v0.2.2%20signed%20APK-a8c7fa)](https://github.com/hicclyoth/thor-touch/releases/tag/v0.2.2)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-7bda9a)](LICENSE)
 
 ![Thor Touch on a two-screen handheld: a full Windows desktop on the top screen, and the night-theme touch keyboard on the lower screen](design/screens/hero.png)
@@ -11,11 +11,11 @@
 
 Thor Touch is a standalone Android RDP client for the AYN Thor's two-screen layout. The **top screen is your whole Windows desktop**; the **lower screen is a touch-only control deck**: a large trackpad with scroll rails, a full keyboard, modifier keys, zoom, and settings. Nothing is mirrored or streamed through a cloud host — it speaks RDP directly to your PC with FreeRDP.
 
-It is a separate app (`io.github.hicclyoth.thortouch`), so it installs beside Thor RDP as a fallback. **v0.2.1 is the current signed release — a hotfix for the app-type check that crashed the first connection attempt in v0.2.0.**
+It is a separate app (`io.github.hicclyoth.thortouch`), so it installs beside Thor RDP as a fallback. **v0.2.2 is the current signed release.** It carries the v0.2.1 connection fix and adds pointer-centred zoom, wider/quieter scroll zones, a single scroll-start haptic tick, and fixes for zoom-out framing and sideways rail movement.
 
 ## Download and install
 
-1. Open the **[v0.2.1 release](https://github.com/hicclyoth/thor-touch/releases/tag/v0.2.1)** and download **ThorTouch-0.2.1.apk** (or the arm64-only build).
+1. Open the **[v0.2.2 release](https://github.com/hicclyoth/thor-touch/releases/tag/v0.2.2)** and download **ThorTouch-0.2.2.apk** (or the arm64-only build).
 2. On the Thor, allow installs from your browser/file manager when Android asks.
 3. Open **Thor Touch**. It scans your local network for TCP 3389 and lists any Windows PCs that answer.
 4. Tap **Connect**, enter the PC's Windows account name and password, then connect.
@@ -27,9 +27,9 @@ The first connection needs a Windows PC with Remote Desktop enabled and reachabl
 | | |
 |---|---|
 | **Top screen** | The full Windows desktop at 1920×1080 — scale mode, touch, pinch and mouse pointer all remain the remote PC's own session. |
-| **Trackpad** | Drag to move; tap = left-click; hold + drag = grab; two-finger tap = right-click. Dedicated vertical and horizontal scroll rails. Hints last five seconds, then get out of the way. |
+| **Trackpad** | Drag to move; tap = left-click; hold + drag = grab; two-finger tap = right-click. Wide, deliberately quiet vertical and horizontal scroll rails; a haptic tick says you've entered one, then scrolling stays silent. They only scroll after a drag along the rail's axis. Hints last five seconds, then get out of the way. |
 | **Keyboard** | Phone-style letter keys plus `123`, `#+=` symbol pages and a PC keys page: Esc, Tab, Home/End, arrows, Del, PgUp/PgDn, Win and Ctrl+Alt+Del. Ctrl/Alt/Shift latch for the next key; double-tap to lock. |
-| **Zoom** | `Zoom − % + Fit` on the deck. Zoom is a relative step from Fit up to 400%. The top view pans to keep the pointer visible. Fit returns to the whole desktop. |
+| **Zoom** | `Zoom − % + Fit` on the deck. Zoom is a relative step from Fit up to 400%. When zoomed beyond Fit the desktop pans around a pointer held at the centre of the view. Fit clears the offset and returns to the whole desktop. |
 | **Home** | A purpose-built landing screen: saved PCs, Add by IP, live /24 port-3389 scanning, a clear scan state and a scan-scope explanation. |
 | **Themes** | **Night** is the default dark theme. Ember (warm dark), Paper (warm light) and Mist (cool light) are included. |
 | **Placement** | Auto puts the controls in a top bar for the keyboard and a right rail for the trackpad. Settings can force Right or Top. |
@@ -64,7 +64,7 @@ $env:THOR_RELEASE_KEY_PASSWORD = '<key password>'
 ./thor-build.ps1 -JavaHome C:/path/to/jdk17 -AndroidSdk C:/path/to/android-sdk -Configuration Release
 ```
 
-Outputs are under `app/build/outputs/apk/`: `arm64-v8a` for Thor, `x86_64` for an emulator, and a universal APK. The APK's signing certificate SHA-256 for v0.2.1 is `07be6dec6e351348b3308e8a87eeef8139af2374c2a8430f374f065d06cbbefd`. Keep the keystore safe: future updates must use the same key. More detail is in [BUILDING.md](BUILDING.md).
+Outputs are under `app/build/outputs/apk/`: `arm64-v8a` for Thor, `x86_64` for an emulator, and a universal APK. The APK's signing certificate SHA-256 for v0.2.2 is `07be6dec6e351348b3308e8a87eeef8139af2374c2a8430f374f065d06cbbefd`. Keep the keystore safe: future updates must use the same key. More detail is in [BUILDING.md](BUILDING.md).
 
 ### Repository map
 
@@ -82,9 +82,9 @@ The inherited VNC/SPICE/Opaque application flavours and their build files have b
 
 ## Verification and status
 
-- v0.2.1 debug and release configurations compile successfully; the release is signed and `apksigner` verifies its v1 and v2 signatures.
+- The v0.2.2 release configuration compiles successfully; the release is signed and `apksigner` verifies its v1 and v2 signatures.
 - Lint vital passes for the release build. The APK's package, version, label, launcher and signing certificate are recorded in [docs/RELEASE-VERIFICATION.md](docs/RELEASE-VERIFICATION.md).
-- **The hotfix path was smoke-tested on a physical AYN Thor.** The fixed build was installed over v0.2.0 with adb; tapping Connect opened the RDP canvas, the certificate prompt was accepted, the Windows sign-in appeared on the top display and the touch deck on the lower display, with no fatal log. Keyboard, pointer, zoom, audio and discovery QA are still open — if something fails, open an issue with the build number and a logcat snippet.
+- **Smoke-tested on a physical AYN Thor.** The v0.2.1 connection fix was installed over adb and reached Windows sign-in on the top screen with the touch deck on the lower screen. v0.2.2 was then tested on the same unit: zooming in to 125% and back out to 100% returned the full desktop; a sideways drag from the vertical rail did not scroll, while a vertical drag from the same rail did. Keyboard, horizontal rail, audio and wider discovery QA are still open — if something fails, open an issue with the build number and a logcat snippet.
 - The inherited native FreeRDP dependencies are the publisher's prebuilt version-17 archive. See [BUILDING.md](BUILDING.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for provenance; they were not rebuilt or security-audited for this release.
 
 ## Licence and credits

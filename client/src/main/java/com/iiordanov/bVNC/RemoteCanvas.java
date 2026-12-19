@@ -510,6 +510,9 @@ public class RemoteCanvas extends AppCompatImageView implements Viewable {
      */
     public void movePanToMakePointerVisible() {
         //Log.d(TAG, "movePanToMakePointerVisible");
+        if (getContext() instanceof RemoteCanvasActivity activity && activity.thorCenterPointerIfZoomed()) {
+            return;
+        }
         boolean panX = true;
         boolean panY = true;
 

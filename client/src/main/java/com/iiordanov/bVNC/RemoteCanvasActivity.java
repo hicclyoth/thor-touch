@@ -1472,6 +1472,32 @@ public class RemoteCanvasActivity extends AppCompatActivity implements
         return Math.round(thorZoomFactor() * 100f);
     }
 
+    /**
+     * Once the desktop is zoomed beyond Fit, keep the remote pointer at the centre
+     * of the visible desktop. The view pans around it instead of letting the
+     * pointer drift towards an edge.
+     *
+     * @return true when the view was zoomed and centring was applied
+     */
+    public boolean thorCenterPointerIfZoomed() {
+        if (canvas == null || canvas.canvasZoomer == null || remoteConnection == null
+                || canvas.canvasZoomer.getId() != R.id.itemZoomable) {
+            return false;
+        }
+        if (canvas.canvasZoomer.getZoomFactor() <= canvas.getMinimumScale() + 0.005f) {
+            // At Fit there is nothing to pan. Clear any offset left by zooming out
+            // from a panned view; relativePan(0,0) permits a curved-screen margin.
+            canvas.absolutePan(0, 0);
+            return true;
+        }
+        if (remoteConnection.getPointer() == null) return false;
+        int pointerX = remoteConnection.getPointer().getX();
+        int pointerY = remoteConnection.getPointer().getY();
+        canvas.absolutePan(pointerX - canvas.getVisibleDesktopWidth() / 2,
+                pointerY - canvas.getVisibleDesktopHeight() / 2);
+        return true;
+    }
+
     private float thorZoomFactor() {
         return canvas == null || canvas.canvasZoomer == null ? 1f : canvas.canvasZoomer.getZoomFactor();
     }
