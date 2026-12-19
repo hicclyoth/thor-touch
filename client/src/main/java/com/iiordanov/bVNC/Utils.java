@@ -100,6 +100,7 @@ import jcifs.netbios.NbtAddress;
 
 public class Utils {
     private final static String TAG = "Utils";
+    private static final String THOR_TOUCH_PACKAGE = "io.github.hicclyoth.thortouch";
     public static String[] standardPackageNames = {
             "io.github.hicclyoth.thortouch",
             "com.iiordanov.bVNC", "com.iiordanov.freebVNC",
@@ -297,7 +298,9 @@ public class Utils {
 
     public static boolean isRdp(Context context) {
         String packageName = Utils.pName(context);
-        return packageName.toLowerCase().contains("rdp");
+        // Thor Touch keeps its own package name instead of the inherited aRDP id.
+        return packageName.equalsIgnoreCase(THOR_TOUCH_PACKAGE)
+                || packageName.toLowerCase().contains("rdp");
     }
 
     public static boolean isSpice(Context context) {

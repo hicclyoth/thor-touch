@@ -51,10 +51,10 @@ APK. Verify a signed result with:
   app/build/outputs/apk/release/app-universal-release.apk
 ```
 
-The v0.2.0 signing certificate SHA-256 is
+The v0.2.1 signing certificate SHA-256 is
 `07be6dec6e351348b3308e8a87eeef8139af2374c2a8430f374f065d06cbbefd`.
 Keep a secure backup of the key and password. Every future update published for
-`io.github.hicclyoth.thortouch` must use the same key. The v0.2.0 release key is
+`io.github.hicclyoth.thortouch` must use the same key. The v0.2.1 release key is
 not in Git and is not distributed in the APK.
 
 The application ID is `io.github.hicclyoth.thortouch`, separate from Thor RDP
@@ -99,7 +99,9 @@ drop-in replacement.
 
 ## What is verified
 
-`docs/RELEASE-VERIFICATION.md` records the checked v0.2.0 release: build result,
-APK metadata, signer certificate, hashes and lint result. The release has not
-yet been installed on a physical Thor by the maintainer. See that document and
-the README's status section before treating it as a device-tested build.
+`docs/RELEASE-VERIFICATION.md` records the checked v0.2.1 release: build result,
+APK metadata, signer certificate, hashes and lint result. The connection-fix
+build was smoke-tested on a physical AYN Thor (Connect → certificate prompt →
+Windows sign-in, with the touch deck visible on the lower display). The rest of
+the interaction QA remains open; see that document before treating every
+control as device-tested.

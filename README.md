@@ -2,7 +2,7 @@
 
 **A real RDP desktop for the AYN Thor — with a keyboard and trackpad built for the second screen.**
 
-[![Download the signed release](https://img.shields.io/badge/download-v0.2.0%20signed%20APK-a8c7fa)](https://github.com/hicclyoth/thor-touch/releases/tag/v0.2.0)
+[![Download the signed release](https://img.shields.io/badge/download-v0.2.1%20signed%20APK-a8c7fa)](https://github.com/hicclyoth/thor-touch/releases/tag/v0.2.1)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-7bda9a)](LICENSE)
 
 ![Thor Touch on a two-screen handheld: a full Windows desktop on the top screen, and the night-theme touch keyboard on the lower screen](design/screens/hero.png)
@@ -11,11 +11,11 @@
 
 Thor Touch is a standalone Android RDP client for the AYN Thor's two-screen layout. The **top screen is your whole Windows desktop**; the **lower screen is a touch-only control deck**: a large trackpad with scroll rails, a full keyboard, modifier keys, zoom, and settings. Nothing is mirrored or streamed through a cloud host — it speaks RDP directly to your PC with FreeRDP.
 
-It is a separate app (`io.github.hicclyoth.thortouch`), so it installs beside Thor RDP as a fallback. **v0.2.0 is the first signed release.**
+It is a separate app (`io.github.hicclyoth.thortouch`), so it installs beside Thor RDP as a fallback. **v0.2.1 is the current signed release — a hotfix for the app-type check that crashed the first connection attempt in v0.2.0.**
 
 ## Download and install
 
-1. Open the **[v0.2.0 release](https://github.com/hicclyoth/thor-touch/releases/tag/v0.2.0)** and download **ThorTouch-0.2.0.apk** (or the arm64-only build).
+1. Open the **[v0.2.1 release](https://github.com/hicclyoth/thor-touch/releases/tag/v0.2.1)** and download **ThorTouch-0.2.1.apk** (or the arm64-only build).
 2. On the Thor, allow installs from your browser/file manager when Android asks.
 3. Open **Thor Touch**. It scans your local network for TCP 3389 and lists any Windows PCs that answer.
 4. Tap **Connect**, enter the PC's Windows account name and password, then connect.
@@ -64,7 +64,7 @@ $env:THOR_RELEASE_KEY_PASSWORD = '<key password>'
 ./thor-build.ps1 -JavaHome C:/path/to/jdk17 -AndroidSdk C:/path/to/android-sdk -Configuration Release
 ```
 
-Outputs are under `app/build/outputs/apk/`: `arm64-v8a` for Thor, `x86_64` for an emulator, and a universal APK. The APK's signing certificate SHA-256 for v0.2.0 is `07be6dec6e351348b3308e8a87eeef8139af2374c2a8430f374f065d06cbbefd`. Keep the keystore safe: future updates must use the same key. More detail is in [BUILDING.md](BUILDING.md).
+Outputs are under `app/build/outputs/apk/`: `arm64-v8a` for Thor, `x86_64` for an emulator, and a universal APK. The APK's signing certificate SHA-256 for v0.2.1 is `07be6dec6e351348b3308e8a87eeef8139af2374c2a8430f374f065d06cbbefd`. Keep the keystore safe: future updates must use the same key. More detail is in [BUILDING.md](BUILDING.md).
 
 ### Repository map
 
@@ -82,9 +82,9 @@ The inherited VNC/SPICE/Opaque application flavours and their build files have b
 
 ## Verification and status
 
-- v0.2.0 debug and release configurations compile successfully; the release is signed and `apksigner` verifies its v1 and v2 signatures.
+- v0.2.1 debug and release configurations compile successfully; the release is signed and `apksigner` verifies its v1 and v2 signatures.
 - Lint vital passes for the release build. The APK's package, version, label, launcher and signing certificate are recorded in [docs/RELEASE-VERIFICATION.md](docs/RELEASE-VERIFICATION.md).
-- **Physical Thor testing is still open.** This release was built and signature-checked from this workspace, but not installed on a physical Thor by the maintainer. Treat it as the first release for testing: if a screen, gesture, keyboard page or connection fails on your unit, open an issue with the build number and a logcat snippet.
+- **The hotfix path was smoke-tested on a physical AYN Thor.** The fixed build was installed over v0.2.0 with adb; tapping Connect opened the RDP canvas, the certificate prompt was accepted, the Windows sign-in appeared on the top display and the touch deck on the lower display, with no fatal log. Keyboard, pointer, zoom, audio and discovery QA are still open — if something fails, open an issue with the build number and a logcat snippet.
 - The inherited native FreeRDP dependencies are the publisher's prebuilt version-17 archive. See [BUILDING.md](BUILDING.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for provenance; they were not rebuilt or security-audited for this release.
 
 ## Licence and credits
